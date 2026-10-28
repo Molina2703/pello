@@ -1,0 +1,28 @@
+{
+  "pydantic": "2.14.1",
+  "openai_codex": "0.163.0",
+  "draft_lineage_schema": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/BehaviorLineageDraft"
+      },
+      {
+        "type": "null"
+      }
+    ],
+    "default": null
+  },
+  "accepted_lineage_schema": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/BehaviorLineage"
+      },
+      {
+        "type": "null"
+      }
+    ],
+    "default": null
+  },
+  "runtime_explicit_null": "Rejected by unchanged M2.2 validators",
+  "live_sdk_compatibility": "Not exercised; no inference calls. Existing mismatch reported separately, no general schema rewrite."
+}

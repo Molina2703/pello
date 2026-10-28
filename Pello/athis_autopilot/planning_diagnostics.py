@@ -17,6 +17,16 @@ LIMIT = 55_000
 HELDOUT = tuple("abcdefghi")
 
 
+def inspect_scope_planning(architecture, analysis, *, completed=(), offline_scope=None):
+    """Pure graph diagnostic; retain inherited provenance beside any offline effective view."""
+    from .planning_contracts import validate_architecture
+    graph = validate_architecture(architecture, analysis, completed=completed, offline_scope=offline_scope)
+    return {'graph': graph,
+            'issue_requirement_associations': {i.issue_id: list(i.affected_requirement_ids) for i in analysis.issues},
+            'execution_authorized': False,
+            'readiness_meaning': 'Protected-test preparation only; offline scope is not production approval.'}
+
+
 def _json_size(value: Any) -> int:
     return len(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
 

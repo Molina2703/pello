@@ -1,0 +1,34 @@
+{
+  "legacy": {
+    "requirement_rows": 35,
+    "marked_rows": 0,
+    "raw_payload_chars": 52763,
+    "valid_analysis": true,
+    "requirement_projection_available": true,
+    "projected_payload_chars": 45499,
+    "final_prompt_chars": 45737,
+    "limit_violation": false
+  },
+  "mixed_legacy_and_versioned": {
+    "requirement_rows": 37,
+    "marked_rows": 2,
+    "raw_payload_chars": 56151,
+    "valid_analysis": true,
+    "requirement_projection_available": false,
+    "projected_payload_chars": null,
+    "final_prompt_chars": 53714,
+    "limit_violation": false
+  },
+  "entirely_versioned_control": {
+    "requirement_rows": 37,
+    "marked_rows": 37,
+    "raw_payload_chars": 57166,
+    "valid_analysis": false,
+    "validation_error": "Behavior version markers and lineage declarations differ",
+    "requirement_projection_available": false,
+    "projected_payload_chars": null,
+    "final_prompt_chars": 45486,
+    "limit_violation": false
+  },
+  "interpretation": "Entirely marked rows cannot be a valid v1 lineage analysis: provenance must retain original unmarked parents. The homogeneous all-marked payload is an invalid transport-size control only, never used for readiness."
+}

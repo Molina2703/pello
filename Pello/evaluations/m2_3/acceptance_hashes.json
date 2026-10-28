@@ -1,0 +1,14 @@
+{
+  "witness": "separate m23_technical Reviewer session before production edits; shared owner-writable filesystem, not OS isolation",
+  "sha256": {
+    "ACCEPTANCE.md": "157b2c08cd6dc2ee947e9277e78586209e0cdc0dc38e17df2a57885d309bcd53",
+    "fixture_support.py": "1b71c51b619468726824774f5fb75a5258d3d21120ef3bccabac16efe33214cc",
+    "test_scope_acceptance.py": "4cbb03ae430e1ecca04bebb664d905a966f732a0f09bb285d690b7659ebe9d6b"
+  },
+  "controlled_correction": {
+    "file": "test_scope_acceptance.py",
+    "original_sha256": "ddf6bbe98e5ebfd649321299424426c943312bd3839915f1d99929acf1319ae2",
+    "corrected_sha256": "4cbb03ae430e1ecca04bebb664d905a966f732a0f09bb285d690b7659ebe9d6b",
+    "reason": "Synthetic helper associated broad R2 and I1 with the intake paragraph. Independent Reviewer confirmed correction to the actual broad source clause and its citation; no assertion changed."
+  }
+}

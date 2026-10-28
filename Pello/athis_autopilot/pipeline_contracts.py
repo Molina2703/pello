@@ -53,6 +53,7 @@ class PipelineManifest(Message):
     architecture_constraints: list[Text] = Field(min_length=1, max_length=12)
     tools: list[ToolBinding] = Field(max_length=12)
     increments: list[Increment] = Field(min_length=1, max_length=8)
+    execution_mode: Literal['isolated_offline_scope'] | None = Field(default=None, exclude_if=lambda v: v is None)
 
     @model_validator(mode='after')
     def graph_and_tools(self):

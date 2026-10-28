@@ -1020,7 +1020,7 @@ class ProductPlanningCore(Bridge):
     def plan_digest(value):
         return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 
-    def _compile_product_plan(self, payload, stages, stage_refs):
+    def _compile_product_plan(self, payload, stages, stage_refs, *, offline_scope=None):
         from .planning_contracts import (ArchitectureProposal,FunctionalIncrements,IncrementContracts,
             ModelDecisionProposal,validate_architecture,validate_increments,validate_contracts,
             validate_model_decision,manifest_from_contracts)
@@ -1029,9 +1029,9 @@ class ProductPlanningCore(Bridge):
         architecture=ArchitectureProposal.model_validate(stages['architecture']['proposal'])
         increments=FunctionalIncrements.model_validate(stages['increments']['proposal'])
         contracts=IncrementContracts.model_validate(stages['contracts']['proposal'])
-        graph=validate_architecture(architecture,analysis)
-        readiness=validate_increments(increments,architecture,analysis)
-        validation=validate_contracts(contracts,increments,architecture,analysis)
+        graph=validate_architecture(architecture,analysis,offline_scope=offline_scope)
+        readiness=validate_increments(increments,architecture,analysis,offline_scope=offline_scope)
+        validation=validate_contracts(contracts,increments,architecture,analysis,offline_scope=offline_scope)
         records=stages['models']['records'];decisions={r['task_id']:r for r in records}
         if set(decisions)!={i.task_id for i in increments.increments} or len(records)!=len(decisions):
             raise ValueError('Model decisions must cover increments exactly once')
@@ -1041,7 +1041,7 @@ class ProductPlanningCore(Bridge):
             if p.task_id!=record['task_id'] or any(check[k]!=record[k] for k in
                     ('selected_model_profile','selected_reasoning_effort','resolved_technical_model_id','verified_availability')):
                 raise ValueError('Persisted model selection differs from its validated proposal')
-        manifest=manifest_from_contracts(contracts,increments,architecture,analysis)
+        manifest=manifest_from_contracts(contracts,increments,architecture,analysis,offline_scope=offline_scope)
         by_id={i.task_id:i for i in increments.increments}
         for inc in manifest.increments:
             record=decisions[inc.task_id]

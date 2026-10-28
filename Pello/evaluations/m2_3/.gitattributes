@@ -1,0 +1,4 @@
+ACCEPTANCE.md -text whitespace=cr-at-eol
+fixture_support.py -text whitespace=cr-at-eol
+test_scope_acceptance.py -text whitespace=cr-at-eol
+*.log -text -diff

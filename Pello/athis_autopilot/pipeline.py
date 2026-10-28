@@ -40,13 +40,18 @@ class IncrementalPipeline(PipelineStore):
         if not set(completed)<=known:raise ValueError('Unknown completed increment')
         ready=[i.task_id for i in parsed.increments if i.task_id not in completed
             and not i.planning_blockers and set(i.depends_on)<=set(completed)]
-        return {'ready':ready,'first_actionable':next(iter(ready),None),'completed':sorted(completed),
+        result={'ready':ready,'first_actionable':next(iter(ready),None),'completed':sorted(completed),
             'execution_authorized':False,'protected_tests_required':True,
             'blockers':{i.task_id:i.planning_blockers for i in parsed.increments}}
+        if parsed.execution_mode is not None:
+            result.update(scope_mode=parsed.execution_mode,production_release_enabled=False)
+        return result
 
     def create_pipeline(self, spec_path, suite_path, manifest_path, *, policy=None, project_id=None):
         policy = policy or PipelinePolicy()
         manifest = PipelineManifest.model_validate_json(Path(manifest_path).read_text(encoding='utf-8-sig'))
+        if manifest.execution_mode is not None:
+            raise CodexBlocked('An isolated offline scope manifest cannot authorize pipeline execution')
         project_id = project_id or 'pipeline-' + uuid4().hex[:12]
         TypeAdapter(Identifier).validate_python(project_id)
         spec = Path(spec_path).read_text(encoding='utf-8-sig').strip()
@@ -382,6 +387,8 @@ class IncrementalPipeline(PipelineStore):
 
     def run_pipeline(self, project_id, *, stop_after=None):
         self.pipeline_config(project_id)
+        if self.manifest(project_id).execution_mode is not None:
+            raise CodexBlocked('An isolated offline scope manifest cannot resume pipeline execution')
         with self.project_lock(project_id):
             try:
                 project = self.project(project_id)

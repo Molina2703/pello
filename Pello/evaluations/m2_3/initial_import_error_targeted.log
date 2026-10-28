@@ -1,0 +1,24 @@
+warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+..........warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+.....................warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+..............................................................................................E
+======================================================================
+ERROR: test_planning_context_budget (unittest.loader._FailedTest.test_planning_context_budget)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_planning_context_budget
+Traceback (most recent call last):
+  File "C:\Users\USUARIO\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\tests\test_planning_context_budget.py", line 5, in <module>
+    from test_product_planning import FakeBackend,CAPABILITIES
+ModuleNotFoundError: No module named 'test_product_planning'
+
+
+----------------------------------------------------------------------
+Ran 126 tests in 52.731s
+
+FAILED (errors=1)

@@ -1,0 +1,32 @@
+{
+  "kind": "targeted",
+  "cwd": "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello",
+  "command": [
+    "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "evaluations.m2_3.test_scope_acceptance",
+    "evaluations.m2_3.test_security",
+    "evaluations.m2_2.test_lineage",
+    "evaluations.m2_2.test_integration",
+    "evaluations.m2_2.test_parcel_persistence",
+    "tests.test_product_planning",
+    "tests.test_planning_graph",
+    "tests.test_planning_increments",
+    "tests.test_planning_acceptance",
+    "tests.test_product_plan_recovery",
+    "tests.test_product_plan_approval",
+    "tests.test_planning_diagnostics",
+    "tests.test_m13_increment_projection",
+    "tests.test_planning_input",
+    "tests.test_architecture_schema_contract",
+    "tests.test_authorization_schema_contract",
+    "tests.test_planning_context_budget"
+  ],
+  "timeout_seconds": 240,
+  "duration_seconds": 53.219,
+  "exit_code": 0,
+  "interrupted": false,
+  "status": "PASS"
+}

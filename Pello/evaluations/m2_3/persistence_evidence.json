@@ -1,0 +1,39 @@
+{
+  "normalizer": "ProductPlanningCore.understand -> normalize_analysis",
+  "planner_fixture": "ParcelBackend from M2.2; no live Planner",
+  "analysis_review": "FakeBackend fixture PASS; independent semantic review is a separate activity, not a production SDK ingestion",
+  "store": "existing SQLite versions/analysis_history/operations in TemporaryDirectory",
+  "analysis_identity": "5b12c6c324380e3759a0c592cc5de4c3cbd1ea6793bb6ff3bd567ce5c1f6c260",
+  "analysis_version_history_unchanged": true,
+  "reconstruction_before_digest": "1537f58f36cf791e5b9aa724bb48a9a954f49b8d95445f6d2b55214ea08eb8d0",
+  "reconstruction_after_digest": "1537f58f36cf791e5b9aa724bb48a9a954f49b8d95445f6d2b55214ea08eb8d0",
+  "fresh_process_exit": 0,
+  "schema_tables_unchanged": true,
+  "new_tables": [],
+  "bound_review_digest": "a7fced2072336b8b211501aaba1b3f3fe3b3307c92201f44f7700bb6eabdee65",
+  "node_digest": "4ff3a01f2fc4fa7c454b99f2027a7376dc0544aff0a795c08507fff74d926495",
+  "decision": {
+    "contract": "issue_scope/1",
+    "project_id": "parcel",
+    "source_version": 1,
+    "analysis_revision": 1,
+    "analysis_digest": "5b12c6c324380e3759a0c592cc5de4c3cbd1ea6793bb6ff3bd567ce5c1f6c260",
+    "node_digest": "4ff3a01f2fc4fa7c454b99f2027a7376dc0544aff0a795c08507fff74d926495",
+    "original_requirement_id": "REQ-a1663f1f646d",
+    "behavior_requirement_id": "REQ-81781a1ce217",
+    "issue_id": "ISS-f1ee3142ec14",
+    "target_task_id": "W04",
+    "behavior_text": "Allow independent project point review and other parcel review; label candidate disputed outlines unapproved and refuse positive approval while resolution is absent.",
+    "evidence": [
+      {
+        "source_id": "SRC-2c7e94188caf",
+        "quote": "P-7's approved schedule and submission remain blocked; other parcels and project point review can proceed."
+      }
+    ],
+    "verdict": "DOES_NOT_APPLY",
+    "justification": "The original source expressly permits independent review and disputed/unapproved local checks while positive P-7 approval remains blocked. This excludes only the local derived association on the exact reviewed W04.",
+    "reviewer_origin": "independent_semantic_session",
+    "review_ref": "m23-semantic-r19-w04"
+  },
+  "production_release_enabled": false
+}

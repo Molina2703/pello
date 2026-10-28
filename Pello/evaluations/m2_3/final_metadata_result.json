@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "evaluations.m2_3.test_scope_acceptance",
+    "evaluations.m2_3.test_security",
+    "tests.test_pipeline",
+    "tests.test_pipeline_worker",
+    "tests.test_planning_diagnostics"
+  ],
+  "environment": "PYTHONPATH=<project>/tests;<project>; PYTHONDONTWRITEBYTECODE=1",
+  "tests": 51,
+  "unittest_seconds": 90.915,
+  "exit_code": 0,
+  "status": "PASS"
+}

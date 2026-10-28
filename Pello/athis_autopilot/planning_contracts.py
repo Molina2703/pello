@@ -28,12 +28,18 @@ class ArchitectureProposal(Message):
     nodes: list[WorkNode] = Field(min_length=1,max_length=8)
 
 
-def validate_architecture(proposal, analysis, *, available_resources=(), completed=()):
+def validate_architecture(proposal, analysis, *, available_resources=(), completed=(), offline_scope=None):
     """Stable topological order and blockers; proposed availability is never trusted."""
     from .product_planning import _assert_acyclic, validate_planning_input
     if analysis.behavior_lineage is not None or any(r.behavior_lineage_version is not None for r in analysis.requirements):
         # Never let an in-memory or reloaded typed lineage bypass its fail-closed checks.
         analysis = validate_planning_input(analysis.model_dump(mode='json'))
+    releases = set()
+    if offline_scope is not None:
+        from .issue_scope import OfflineScopeReview
+        if type(offline_scope) is not OfflineScopeReview:
+            raise ValueError('Only an explicit isolated offline scope context is supported')
+        releases = offline_scope.verified_releases(analysis, proposal)
     requirements={r.requirement_id:r for r in analysis.requirements}
     nodes={n.task_id:n for n in proposal.nodes}
     if len(nodes)!=len(proposal.nodes): raise ValueError('Duplicate task ID')
@@ -74,18 +80,26 @@ def validate_architecture(proposal, analysis, *, available_resources=(), complet
         for req_id in nodes[task_id].requirement_ids:
             if not set(requirements[req_id].depends_on)<=covered_before:
                 raise ValueError('Task graph loses source requirement prerequisites')
-    blockers={};ready=[]
+    blockers={};ready=[];original_blockers={}
     for task_id in order:
         node=nodes[task_id];linked=set(node.requirement_ids)
+        original=['specification:'+i.issue_id for i in analysis.issues
+                  if i.severity=='blocking' and linked.intersection(i.affected_requirement_ids)]
         causes=['specification:'+i.issue_id for i in analysis.issues
-                if i.severity=='blocking' and linked.intersection(i.affected_requirement_ids)]
+                if i.severity=='blocking' and any((task_id,r,i.issue_id) not in releases
+                    for r in linked.intersection(i.affected_requirement_ids))]
         causes += ['resource:'+r for r in node.required_resources if r not in available_resources]
         if node.operation_kind=='external_operation': causes.append('authorization')
         causes += ['dependency:'+d for d in node.depends_on if d not in completed]
         blockers[task_id]=sorted(set(causes))
+        original_blockers[task_id]=sorted(set(original + [c for c in causes if not c.startswith('specification:')]))
         if not causes and task_id not in completed:ready.append(task_id)
-    return {'order':order,'blockers':blockers,'ready':ready,'completed':sorted(set(completed)&nodes.keys()),
+    result={'order':order,'blockers':blockers,'ready':ready,'completed':sorted(set(completed)&nodes.keys()),
             'coverage':sorted(coverage),'execution_authorized':False}
+    if offline_scope is not None:
+        result.update(scope_mode='isolated_offline_scope', production_release_enabled=False,
+                      original_blockers=original_blockers, scope_releases=[list(x) for x in sorted(releases)])
+    return result
 
 
 class FunctionalIncrement(WorkNode):
@@ -105,8 +119,8 @@ class FunctionalIncrements(Message):
     increments: list[FunctionalIncrement] = Field(min_length=1,max_length=8)
 
 
-def validate_increments(decomposition, architecture, analysis, *, completed=()):
-    graph=validate_architecture(architecture,analysis,completed=completed)
+def validate_increments(decomposition, architecture, analysis, *, completed=(), offline_scope=None):
+    graph=validate_architecture(architecture,analysis,completed=completed,offline_scope=offline_scope)
     expected={n.task_id:n for n in architecture.nodes}
     actual={n.task_id:n for n in decomposition.increments}
     if actual.keys()!=expected.keys() or len(actual)!=len(decomposition.increments):
@@ -157,8 +171,8 @@ class IncrementContracts(Message):
     contracts: list[TechnicalContract] = Field(min_length=1,max_length=8)
 
 
-def validate_contracts(contracts,decomposition,architecture,analysis):
-    readiness=validate_increments(decomposition,architecture,analysis)
+def validate_contracts(contracts,decomposition,architecture,analysis, *, completed=(), offline_scope=None):
+    readiness=validate_increments(decomposition,architecture,analysis,completed=completed,offline_scope=offline_scope)
     increments={x.task_id:x for x in decomposition.increments}
     if {c.task_id for c in contracts.contracts}!=increments.keys() or len(contracts.contracts)!=len(increments):
         raise ValueError('Contracts must cover each increment exactly once')
@@ -182,9 +196,9 @@ def validate_contracts(contracts,decomposition,architecture,analysis):
         'readiness':readiness}
 
 
-def manifest_from_contracts(contracts,decomposition,architecture,analysis):
+def manifest_from_contracts(contracts,decomposition,architecture,analysis, *, offline_scope=None):
     import json
-    validation=validate_contracts(contracts,decomposition,architecture,analysis)
+    validation=validate_contracts(contracts,decomposition,architecture,analysis,offline_scope=offline_scope)
     incs={i.task_id:i for i in decomposition.increments};cs={c.task_id:c for c in contracts.contracts}
     tasks=[]
     for key in validation['readiness']['order']:
@@ -199,7 +213,13 @@ def manifest_from_contracts(contracts,decomposition,architecture,analysis):
             connection_ref='',allowed_operations=['implement','run_tests'] if tool=='python' else ['inspect','checkpoint'] if tool=='git' else [],
             resource_ids=[],verification='Proposed capability only; independent protected tests and execution authorization remain required.',
             enabled=tool in ('python','git')))
-    return PipelineManifest(architecture_constraints=architecture.operational_constraints,tools=tools,increments=tasks)
+    manifest=PipelineManifest(architecture_constraints=architecture.operational_constraints,tools=tools,increments=tasks)
+    if offline_scope is not None:
+        manifest.execution_mode='isolated_offline_scope'
+        for task in manifest.increments:
+            task.planning_blockers=[b for b in validation['readiness']['blockers'][task.task_id]
+                                    if not b.startswith('dependency:')]
+    return manifest
 
 
 class FailureEvidence(Message):
