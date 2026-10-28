@@ -1,0 +1,15 @@
+# M2.2 acceptance cases — recorded before implementation
+
+These cases are mandatory and fixed for this increment. A structural or fixture pass cannot override missing semantic evidence. Graph readiness means readiness for preparation only, never execution permission. Historical artifacts and M2.1 expectations remain unchanged.
+
+1. NORMALIZE: repeated normalization of a source-backed behavior yields the same identity and relation. Duplicate normalized texts with conflicting lineage or identity collisions must fail, not merge ambiguously.
+2. PROVENANCE: missing or unknown source, invalid parent, empty or false quote, missing relation, unsupported version, duplicate IDs, partial metadata and invalid issue links fail safely. Source-related is not decomposed-from.
+3. COVERAGE: a source-clause to obligation to represented behavior matrix must be structurally validated and independently semantically reviewed. Mere source/ID presence is insufficient. Both P-7 claims and all relevant obligations, including the local refusal and retry controls, remain covered. Missing or ambiguous semantics block success.
+4. ISSUE-SCOPE: every relevant blocking issue persists across normalization/reload and applies to its constrained behaviors. Until narrowing has source-backed independently reviewed scope, inherited applicability remains conservative. No global blocker propagation changes.
+5. PREREQUISITES: W04 waits for each of W01, W02, W03; W05 waits for W04; W06 waits for W03/W04 and is dispute-blocked; W07/W08 retain all original dependencies, resources, issue and authorization gates. Completing a behavior never completes its WorkNode.
+6. AUTHORIZATION: changing customer approval flags cannot create external execution permission; local readiness does not enable tools, provide resources, or authorize specific effects.
+7. ROUNDTRIP: run the actual normalization, typed serialization, production SQLite persistence, fresh process reload and downstream validators; compare source and behavior IDs, relation, exact source evidence, obligation declarations, issue and WorkNode associations, dependencies and authorization. Use isolated temporary database, not mocks of persistence.
+8. LEGACY: historical records without lineage round-trip and retain conservative blocking, never implicitly become decomposed. Unsupported versions and partial migrations fail closed. Test old-reader behavior explicitly.
+9. PARCELPROOF: in synthetic completion states W04 is eligible only after W01–W03; W05 only after W04; W06 remains P-7 blocked; W07/W08 remain independently gated. Preserve R18 both claims, R19 positive prohibition, R26 agency/authorization, and R32 recovery restrictions. No fabricated decisions.
+10. M2.1 T10 and T12: pass only if complete obligation coverage and supported normalization, persistence and validation are independently demonstrated. Otherwise BLOCKED.
+11. REGRESSION: existing relevant offline tests pass; full discovery is attempted under a bounded limit and interruption is explicitly recorded. Preserve protected expectations and original historical artifacts.

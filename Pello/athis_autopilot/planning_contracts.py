@@ -30,7 +30,10 @@ class ArchitectureProposal(Message):
 
 def validate_architecture(proposal, analysis, *, available_resources=(), completed=()):
     """Stable topological order and blockers; proposed availability is never trusted."""
-    from .product_planning import _assert_acyclic
+    from .product_planning import _assert_acyclic, validate_planning_input
+    if analysis.behavior_lineage is not None or any(r.behavior_lineage_version is not None for r in analysis.requirements):
+        # Never let an in-memory or reloaded typed lineage bypass its fail-closed checks.
+        analysis = validate_planning_input(analysis.model_dump(mode='json'))
     requirements={r.requirement_id:r for r in analysis.requirements}
     nodes={n.task_id:n for n in proposal.nodes}
     if len(nodes)!=len(proposal.nodes): raise ValueError('Duplicate task ID')
