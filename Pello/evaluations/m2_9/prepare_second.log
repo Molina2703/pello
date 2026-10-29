@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\evaluations\m2_9\run_demo.py", line 84, in <module>
+    main()
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\evaluations\m2_9\run_demo.py", line 31, in main
+    raise ValueError('Real Core verifier did not reach the expected review handoff: ' + result['blocker'])
+ValueError: Real Core verifier did not reach the expected review handoff: ValueError: Initial workspace changed before planning; Initial workspace changed before planning

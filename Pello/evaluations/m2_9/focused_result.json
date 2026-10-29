@@ -1,0 +1,29 @@
+{
+  "mode": "focused",
+  "command": [
+    "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "evaluations.m2_9.test_acceptance",
+    "evaluations.m2_8.test_acceptance",
+    "evaluations.m2_7.test_acceptance",
+    "evaluations.m2_3.test_scope_acceptance",
+    "evaluations.m2_3.test_security",
+    "evaluations.m2_2.test_lineage",
+    "evaluations.m2_2.test_integration",
+    "evaluations.m2_2.test_parcel_persistence",
+    "tests.test_pipeline",
+    "tests.test_verification_source",
+    "tests.test_pipeline_worker",
+    "tests.test_phase2_bridge",
+    "tests.test_product_plan_recovery",
+    "tests.test_product_plan_approval",
+    "tests.test_planning_diagnostics"
+  ],
+  "cwd": "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello",
+  "duration_seconds": 209.625,
+  "exit_code": 0,
+  "timeout": false,
+  "status": "PASS"
+}

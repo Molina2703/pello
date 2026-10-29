@@ -1,0 +1,67 @@
+{
+  "actual_core_entrypoints": [
+    "create_pipeline",
+    "run_pipeline",
+    "run_pipeline resume"
+  ],
+  "inferred_control_flow_states": [
+    "NEW",
+    "RUNNING",
+    "PENDING",
+    "EXECUTED",
+    "VERIFYING",
+    "VERIFIED",
+    "REVIEWED",
+    "APPROVED",
+    "COMPLETE"
+  ],
+  "state_evidence": "Flow inferred from unchanged Core plus actual pre/post native records; Core does not store a chronological event for every intermediate stage",
+  "verification": {
+    "project_id": "m29-fixed-artifact",
+    "task_id": "LOCAL-CHECK",
+    "attempt": 1,
+    "passed": true,
+    "suites": [
+      {
+        "task_id": "LOCAL-CHECK",
+        "passed": true,
+        "counts": {
+          "tests_executed": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0,
+          "materialized_integrity": true,
+          "successful": true
+        },
+        "expected_tests": 16,
+        "source_integrity": true,
+        "timed_out": false,
+        "reproduction": "\"C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello\\.venv\\Scripts\\python.exe\" -I \"C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello\\athis_autopilot\\verification_worker.py\" --workspace C:\\Users\\USUARIO\\AppData\\Local\\Temp\\pello_m29_8p2ekqm5\\runtime\\supervised\\m29-fixed-artifact\\workspace --suite C:\\Users\\USUARIO\\AppData\\Local\\Temp\\pello_m29_8p2ekqm5\\runtime\\supervised\\m29-fixed-artifact\\acceptance\\local --result C:\\Users\\USUARIO\\AppData\\Local\\Temp\\pello_m29_8p2ekqm5\\runtime\\supervised\\m29-fixed-artifact\\evidence\\LOCAL-CHECK\\attempt-1\\verification\\LOCAL-CHECK\\tests.json",
+        "evidence_directory": "evidence/LOCAL-CHECK/attempt-1/verification/LOCAL-CHECK",
+        "diagnostics": ""
+      }
+    ]
+  },
+  "checkpoint": {
+    "project_id": "m29-fixed-artifact",
+    "task_id": "LOCAL-CHECK",
+    "attempt": 1,
+    "parent_head": "0209ff7fe87dad295940244283f886e779e632a6",
+    "commit_sha": "b33103ab8238bce83b8a1c36c5b5095fe1bff099",
+    "snapshot": "{\".gitignore\": \"01d8d0360f02a0c00e236a4eb2a1d8bdf83377acf442eaafad7a136bf14d6bb0\", \"ARTIFACT.json\": \"4f224d252524c0b931508a6088cc0a25ba58b05025b4e57ce4b8f3a7023deb4e\", \"evaluations/m2_8/parcelproof_local.py\": \"1eac086639cb820f19734262b0dcb804810a44e14317ac5cf6ea726a93ab0ebb\", \"PRODUCT.md\": \"c8468c274ebd3e081179d9d5aeb60d0db61125f9093aff0e880e97b1fe52296c\"}",
+    "stage": "COMMITTED",
+    "created": "2026-10-29T22:34:53+00:00"
+  },
+  "fresh_process_equal": true,
+  "fresh_process_exit_code": 0,
+  "state_digest": "b4319abf500d4187ef948438a496aa2cdcb7b21de48a4ab20b5097f3a2017742",
+  "worker_exit_code": {
+    "value": 0,
+    "basis": "Inferred from unchanged Core _run_suite passed predicate; raw exit integer is not stored by Core"
+  },
+  "resume_seconds": 2.704,
+  "autonomous_generation": false,
+  "autonomous_correction": false,
+  "production_execution_authorized": false,
+  "evidence_class": "TESTED WITH MOCKS"
+}

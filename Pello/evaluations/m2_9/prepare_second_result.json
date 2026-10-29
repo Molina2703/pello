@@ -1,0 +1,8 @@
+{
+  "exit_code": 1,
+  "status": "FAIL",
+  "business_tests_executed": 0,
+  "attempts_created": 0,
+  "root_retained": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\pello_m29_bw21fbg0",
+  "reason": "Post-initial Git conversion-policy change still marked initial files dirty despite LF bytes; native guard preserved"
+}

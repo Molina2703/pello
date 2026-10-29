@@ -1,0 +1,21 @@
+test_T01_record_new_operation_with_exact_associations (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T01_record_new_operation_with_exact_associations) ... ok
+test_T02_timeout_is_unknown_with_linked_evidence (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T02_timeout_is_unknown_with_linked_evidence) ... ok
+test_T03_reopen_preserves_unknown_and_exact_history (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T03_reopen_preserves_unknown_and_exact_history) ... ok
+test_T04_fresh_python_process_reads_persisted_history (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T04_fresh_python_process_reads_persisted_history) ... ok
+test_T05_missing_resolution_refuses_and_missing_operation_fails_closed (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T05_missing_resolution_refuses_and_missing_operation_fails_closed) ... ok
+test_T06_evaluation_never_retries_or_mutates_history (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T06_evaluation_never_retries_or_mutates_history) ... ok
+test_T07_references_are_opaque_preserved_synthetic_identifiers (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T07_references_are_opaque_preserved_synthetic_identifiers) ... ok
+test_T08_replays_are_noops_and_global_event_conflicts_rejected (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T08_replays_are_noops_and_global_event_conflicts_rejected) ... ok
+test_T09_first_observation_is_frozen_without_recovery_policy (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T09_first_observation_is_frozen_without_recovery_policy) ... ok
+test_T10_malformed_fields_reject_atomically (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T10_malformed_fields_reject_atomically) ... ok
+test_T11_unknown_refusal_survives_reopen_and_fresh_process (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T11_unknown_refusal_survives_reopen_and_fresh_process) ... ok
+test_T12_documentary_resolution_never_grants_positive_authority (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T12_documentary_resolution_never_grants_positive_authority) ... ok
+test_T13_no_external_effects_and_storage_boundary (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T13_no_external_effects_and_storage_boundary) ... ok
+test_T14_sqlite_integrity_and_injected_failure_roll_back (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T14_sqlite_integrity_and_injected_failure_roll_back) ... ok
+test_T15_no_pello_imports_or_scope_escalation (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T15_no_pello_imports_or_scope_escalation) ... ok
+test_T16_source_compliance_and_protected_integrity (evaluations.m2_8.test_acceptance.ParcelProofLocalAcceptance.test_T16_source_compliance_and_protected_integrity) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.524s
+
+OK

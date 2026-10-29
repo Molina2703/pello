@@ -1,0 +1,56 @@
+{
+  "project_id": "m29-fixed-artifact",
+  "stage": "BLOCKED",
+  "evidence_class": "BLOCKED",
+  "passed": false,
+  "integrity": false,
+  "blocker": "ValueError: Initial workspace changed before planning; Initial workspace changed before planning",
+  "verified_increments": 0,
+  "planned_increments": 0,
+  "acceptance_criteria_verified": 0,
+  "acceptance_criteria_total": 0,
+  "progress": [],
+  "tasks": [],
+  "attempts": [],
+  "checkpoints": [],
+  "operations": [],
+  "exchanges": [],
+  "sessions": [],
+  "usage_latest_total_per_thread": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cached_input_tokens": 0
+  },
+  "external_integration": "NOT IMPLEMENTED",
+  "global_plan": null,
+  "policy": {
+    "max_attempts": 1,
+    "max_turns": 3,
+    "review": "every_increment",
+    "routine_model": "gpt-6-luna",
+    "advanced_model": "gpt-6.1-sol",
+    "routine_effort": "low",
+    "advanced_effort": "medium",
+    "role_profiles": {
+      "planner": {
+        "model": "gpt-6.1-sol",
+        "effort": "high"
+      },
+      "coder": {
+        "model": "gpt-6-luna",
+        "effort": "medium"
+      },
+      "reviewer": {
+        "model": "gpt-6.1-sol",
+        "effort": "high"
+      },
+      "tester": {
+        "model": "gpt-6.1-sol",
+        "effort": "medium"
+      }
+    }
+  },
+  "full_v1_complete": false,
+  "report_path": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\pello_m29_bw21fbg0\\runtime\\supervised\\m29-fixed-artifact\\pipeline-report.md"
+}

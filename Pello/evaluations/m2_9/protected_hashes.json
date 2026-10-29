@@ -1,0 +1,11 @@
+{
+  "phase": "M2.9",
+  "status": "frozen_before_integration_implementation_not_executed",
+  "algorithm": "sha256",
+  "sha256": {
+    "test_acceptance.py": "8aaa4df406eddac2ee4a5a2bae353660e027b3fb2d39f5307e23fff15fef266d",
+    "test_m28_delivery.py": "780f76a874a0095e5d1c4096f5fe1f422f9cd88c9c2404de62c43f48d2e453cf",
+    "negative_fixture.txt": "f3d954ddfaeb4c1c527255350eb8c92237b23767247f9162eadb0df96d402ff9",
+    "PROTECTED_TEST_PLAN.md": "4e509445decc49de748bf7a7f080ae8edecf9fd97597ad70c696406e28796a05"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "before_review_state_digest": "05a90ae7e9c5866a321f6dafb8d47e3439b812613b6f46880e4709862a851145",
+  "after_checkpoint_state_digest": "b4319abf500d4187ef948438a496aa2cdcb7b21de48a4ab20b5097f3a2017742",
+  "fresh_process_equal": true,
+  "fresh_process_exit_code": 0,
+  "before_project_stage": "RUNNING",
+  "before_attempt_stage": "VERIFIED",
+  "after_project_stage": "COMPLETE",
+  "after_attempt_stage": "APPROVED",
+  "checkpoint": "b33103ab8238bce83b8a1c36c5b5095fe1bff099",
+  "business_component_sha256": "1eac086639cb820f19734262b0dcb804810a44e14317ac5cf6ea726a93ab0ebb",
+  "core_database_retained": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\pello_m29_8p2ekqm5\\runtime\\jobs.sqlite3"
+}

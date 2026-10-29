@@ -1,0 +1,15 @@
+{
+  "mode": "acceptance",
+  "command": [
+    "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "evaluations.m2_9.test_acceptance"
+  ],
+  "cwd": "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello",
+  "duration_seconds": 42.844,
+  "exit_code": 0,
+  "timeout": false,
+  "status": "PASS"
+}

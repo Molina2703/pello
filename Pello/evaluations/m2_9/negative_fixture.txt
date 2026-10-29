@@ -1,0 +1,7 @@
+"""Protected deterministic negative gate; no business output is counterfeited."""
+import unittest
+
+
+class MandatoryFailurePropagation(unittest.TestCase):
+    def test_protected_deterministic_failure(self):
+        self.fail('M2.9 deterministic protected failure propagation probe')

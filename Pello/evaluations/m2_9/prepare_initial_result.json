@@ -1,0 +1,8 @@
+{
+  "exit_code": 1,
+  "status": "FAIL",
+  "business_tests_executed": 0,
+  "attempts_created": 0,
+  "root_retained": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\pello_m29_p1zjkd0p",
+  "reason": "Core initial working-tree newline mismatch; no guard bypass; driver also had an empty-attempt diagnostic IndexError"
+}
