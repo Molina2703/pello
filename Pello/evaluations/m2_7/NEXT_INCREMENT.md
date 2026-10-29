@@ -1,0 +1,3 @@
+# Next smallest increment
+
+Begin a bounded local ParcelProof outcome-history/refusal implementation with synthetic records: persist an attempted-package/authorization reference and timeout event, preserve unknown across restart, deny an unresolved repeat and schedule no retry. Define protected behavioral tests first and use a manually reviewed trusted fixture implementation; do not execute arbitrary generated business code until the unresolved confinement boundary is addressed. Do not implement positive resolution admission, live agency transport or retry. W04 remains a real prerequisite for production W05; no production scope ingestion is available. This offline planning readiness is evidence toward work preparation, not evidence of W04/W05 product completion.

@@ -1,0 +1,88 @@
+test_all_consumers_and_dependency_gate (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_all_consumers_and_dependency_gate) ... warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+ERROR
+test_fresh_process_and_conservative_production_reconstruction (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_fresh_process_and_conservative_production_reconstruction) ... warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+ERROR
+test_invalid_lineage_and_changed_node_rejected (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_invalid_lineage_and_changed_node_rejected) ... warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+ok
+test_invalid_registration_and_replay_fail_closed (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_invalid_registration_and_replay_fail_closed) ... warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+ok
+test_offline_manifest_cannot_enter_execution (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_offline_manifest_cannot_enter_execution) ... warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+ERROR
+test_original_baseline_and_original_obligations_preserved (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_original_baseline_and_original_obligations_preserved) ... warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+ok
+test_other_branches_and_external_permissions (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_other_branches_and_external_permissions) ... warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'version-1/SPEC.md', LF will be replaced by CRLF the next time Git touches it
+ok
+
+======================================================================
+ERROR: test_all_consumers_and_dependency_gate (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_all_consumers_and_dependency_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\evaluations\m2_7\test_acceptance.py", line 102, in test_all_consumers_and_dependency_gate
+    manifest = manifest_from_contracts(self.c, self.i, self.g, self.a, offline_scope=scope)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\athis_autopilot\planning_contracts.py", line 206, in manifest_from_contracts
+    tasks.append(Increment(task_id=key,specification=i.objective+'\nContract: '+json.dumps(c.model_dump(mode='json',exclude={'criteria'}),ensure_ascii=False),
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\.venv\Lib\site-packages\pydantic\main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for Increment
+specification
+  String should have at most 6000 characters [type=string_too_long, input_value='Conditional live recover...", "ISS-bf95e4f6bde7"]}', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long
+
+======================================================================
+ERROR: test_fresh_process_and_conservative_production_reconstruction (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_fresh_process_and_conservative_production_reconstruction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\evaluations\m2_7\test_acceptance.py", line 166, in test_fresh_process_and_conservative_production_reconstruction
+    before = reconstruct(self.core.root, witness)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\evaluations\m2_7\fixture.py", line 87, in reconstruct
+    'plan':core._compile_product_plan(payload,stages,{},offline_scope=scope)}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\athis_autopilot\product_planning.py", line 1044, in _compile_product_plan
+    manifest=manifest_from_contracts(contracts,increments,architecture,analysis,offline_scope=offline_scope)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\athis_autopilot\planning_contracts.py", line 206, in manifest_from_contracts
+    tasks.append(Increment(task_id=key,specification=i.objective+'\nContract: '+json.dumps(c.model_dump(mode='json',exclude={'criteria'}),ensure_ascii=False),
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\.venv\Lib\site-packages\pydantic\main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for Increment
+specification
+  String should have at most 6000 characters [type=string_too_long, input_value='Conditional live recover...", "ISS-bf95e4f6bde7"]}', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long
+
+======================================================================
+ERROR: test_offline_manifest_cannot_enter_execution (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_offline_manifest_cannot_enter_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\evaluations\m2_7\test_acceptance.py", line 179, in test_offline_manifest_cannot_enter_execution
+    manifest = manifest_from_contracts(self.c, self.i, self.g, self.a, offline_scope=scope)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\athis_autopilot\planning_contracts.py", line 206, in manifest_from_contracts
+    tasks.append(Increment(task_id=key,specification=i.objective+'\nContract: '+json.dumps(c.model_dump(mode='json',exclude={'criteria'}),ensure_ascii=False),
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\.venv\Lib\site-packages\pydantic\main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for Increment
+specification
+  String should have at most 6000 characters [type=string_too_long, input_value='Conditional live recover...", "ISS-bf95e4f6bde7"]}', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long
+
+----------------------------------------------------------------------
+Ran 7 tests in 16.123s
+
+FAILED (errors=3)

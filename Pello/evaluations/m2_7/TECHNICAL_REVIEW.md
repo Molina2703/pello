@@ -1,0 +1,37 @@
+# Independent technical review — M2.7
+
+Reviewer: separate technical_review agent context. Read AGENTS.md, canonical Pello V1.3 product specification, original ParcelProof source, M2.7 fixture/protected tests and source/coverage/semantic documents, existing scope verifier and architecture/increment/contract/manifest consumers. Coordinator statements were checked against files and executed tests. Read-only assessment of implementation and tests; only this report was written.
+
+## Result
+
+TECHNICALLY_SUPPORTED for the exact controlled offline fixture, conditional on final regression results and preservation checks reported by the coordinator. No blocking implementation defect found. Reviewed fixture.py SHA-256: f2af17fb7ad3928ec5c037ebf86f452962165975b2ba3c04ee8ada117985e636. All six protected_hashes.json entries matched during review. Original M2.3 hashes remain unchanged and git tracked diff was empty at review.
+
+Original R32 and all existing normalized requirements remain unchanged. The existing source_related composite and its inherited issue remain unchanged; only its coverage placement changes explicitly from W05 to W08. W05 retains original outcome, registration-evidence, timeout/no-retry and authorization requirements. New REQ-d629a771df52 is a narrow refusal decomposition of R32; the actual normalizer conservatively adds its issue hit. W08 has both original and composite R32 hits, consumes W05 safeguards, and retains the recovery blocker. W05-AC07 retains its expectation and replaces its composite reference with the narrower refusal. W08-AC02 and business rule explicitly retain redundant integration coverage. No ninth WorkNode, scheduler rewrite, migration or production change.
+
+issue_scope/1 revalidates temporary fixture registration, source bytes/digest, exact stored analysis/revision, analysis history, node/text/IDs, provenance and source evidence on each call. Its decomposition-only restriction and per-hit subtraction remain unchanged. The correct exact W05 decision removes only the new inherited hit; missing scope stays blocked. W04 remains the prerequisite. W06 preserves P-7/R19 and both R18 claims; W07/W08 retain four resources, agency issues, dependencies and authorization. The validator, increments, contracts, diagnostics and manifest assembly are exercised by frozen acceptance. Ordinary reconstruction remains conservative. execution_authorized remains false and offline creation is rejected; unchanged M2.3 security checks cover resume and persisted marker stripping.
+
+## Independent execution
+
+From Pello, PowerShell: `$env:PYTHONPATH='tests;.'; $env:PYTHONUTF8='1'; .\.venv\Scripts\python.exe -B -m unittest evaluations.m2_7.test_acceptance evaluations.m2_3.test_security`.
+
+13 PASS, 0 FAIL, 0 ERROR, 0 SKIPPED; 22.801 seconds unittest duration; exit 0; no timeout. This included actual temporary SQLite and fresh-process equality, invalid lineage/changed nodes, tampered decisions, source/revision/witness/marker/provenance checks, conservative production persistence, and offline execution rejection. The only console warnings were Git newline-conversion notices in temporary fixture repositories. Full repository verification is a separate coordinator run and was pending at this review; no full-suite PASS is inferred.
+
+The initial acceptance errors were genuine fixture manifest-overlength errors. Existing 6000-character Increment specification limit was preserved; shortening newly added redundant integration prose fixed the fixture. Protected expectations were not modified to obtain a PASS. Historical initial log remains available.
+
+## Trust and coverage limits
+
+The semantic report substring check in fixture.scoped is a controlled harness convenience, not authentication or automatic semantic certification. Actual independent review is documented against the exact fixture hash above; changed semantic code must be reviewed again. Synthetic role labels and witnesses do not establish production Reviewer authenticity. These sessions and protected files share owner-level filesystem authority; matching hashes detect changes but do not establish OS confinement. Production ingestion remains disabled, and no arbitrary generated business code or live integration was required by this review. The fixture evaluates trusted planning data and repository mechanisms, not implemented ParcelProof business functionality. W05 readiness permits protected-test preparation only.
+
+The unrelated generalization and extensive older scope adversarial cases remain supplied by unchanged M2.3 tests; this review did not claim a new generic semantic engine or exhaustive acceptance of every commercial requirement. Acceptance must still depend on the final complete focused/full test results, preservation audit and checkpoint scope.
+
+## Trace and final focused evidence audit
+
+Inspected run_trace.py and trace.json after coordinator execution. The script reuses real normalization/SQLite consumers, reconstructs in a new Python process and compares complete results before emitting equality/digests. Reported equal version/history/payload and unchanged schema match the script's captured evidence. Before/after digest is cc3deadba282acc327e2805b2e406f73aa8b701531401dfb00dd4e2289573f17; child exit 0. Planner-role tampering is rejected before exclusion. The trace matches documented W05 baseline, revised conservative state, W04 dependency-only state and final ready state. W06 retains R19; W08 retains all listed recovery/external/dependency restrictions. W04 is also released under its separate existing local decision; no W05 decision propagates to it or W08. Synthetic completion is solely an explicit validator input, not saved production completion.
+
+Inspected FUNCTIONAL_TRACE.md, PERSISTENCE_EVIDENCE.md, DECOMPOSITION_CONTRACT.md and TEST_RESULTS.md against scripts/JSON/logs: no material mismatch found. targeted_result.json records exit 0, no interruption, 77.703 seconds wall; targeted.log records 136 tests in 76.062 seconds and OK. integrity.json records 3186 pre-existing files checked, no changed pre-existing files, protected hashes unchanged and the same reviewed fixture hash. These are coordinator-generated preservation evidence, not OS-enforced proof. Full-suite result remains pending at this addendum; it must be recorded before claiming complete regression acceptance.
+
+## Final regression and staged-scope closure
+
+Inspected full_result.json and full.log: child command is `.venv/Scripts/python.exe -B -m unittest discover -s tests`, 280 tests in 311.680 seconds, OK; wrapper duration 313.843 seconds, exit 0, interrupted=false within 420-second bound. Full discovery excludes evaluation packages, covered separately by focused 136 tests. REPORT.md and final TEST_RESULTS.md accurately state that distinction and retain the initial errors, ignored-fixture dependency and production trust limits.
+
+Staged name audit contains only Pello/evaluations/m2_7 files. No production source, historical evidence or unrelated user file is staged. `git diff --cached --check` completed without diagnostics. Local .gitattributes preserves file bytes and declares raw log diffs; original protected hashes are unchanged. Final technical acceptance: TECHNICALLY_SUPPORTED for the reviewed controlled offline decomposition, with completed focused and full regressions. A local M2.7-only checkpoint is justified; this is not approval for production scope ingestion, external action or untrusted business-code execution.

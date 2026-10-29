@@ -1,0 +1,11 @@
+{
+  "procedure": "Separate Tester fixed before fixture implementation; same-owner filesystem, no OS permission isolation claimed.",
+  "sha256": {
+    "evaluations/m2_7/test_acceptance.py": "cf4692fd8e2ede7cb2806bc31deec808b8fda5a8b1a248075d08d1e17ec5e9f1",
+    "evaluations/m2_7/PROTECTED_TEST_PLAN.md": "c0e758c0fa63b5c884ea000f39c93994d63db33ebb79238effb7b9cb11bd3aec",
+    "evaluations/m2_3/test_scope_acceptance.py": "4cbb03ae430e1ecca04bebb664d905a966f732a0f09bb285d690b7659ebe9d6b",
+    "evaluations/m2_3/test_security.py": "b042f86cc019eae5c246cbd88d6d75f40eff45f2a8091d394353b9907345e110",
+    "evaluations/m2_3/fixture_support.py": "1b71c51b619468726824774f5fb75a5258d3d21120ef3bccabac16efe33214cc",
+    "evaluations/m2_3/ACCEPTANCE.md": "157b2c08cd6dc2ee947e9277e78586209e0cdc0dc38e17df2a57885d309bcd53"
+  }
+}
