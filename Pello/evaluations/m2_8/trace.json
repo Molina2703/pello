@@ -1,0 +1,492 @@
+{
+  "storage": "temporary SQLite removed after demonstration",
+  "scenarios": [
+    {
+      "scenario": "A",
+      "input": [
+        "op-1",
+        "package:synthetic-v1",
+        "authorization:synthetic",
+        "2026-10-29T09:00:00+00:00"
+      ],
+      "output": true,
+      "before": {
+        "operations": [],
+        "events": [],
+        "integrity_check": [
+          [
+            "ok"
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      "after": {
+        "operations": [
+          [
+            "op-1",
+            "package:synthetic-v1",
+            "authorization:synthetic",
+            "2026-10-29T09:00:00+00:00"
+          ]
+        ],
+        "events": [],
+        "integrity_check": [
+          [
+            "ok"
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      "state": {
+        "operation_id": "op-1",
+        "package_ref": "package:synthetic-v1",
+        "authorization_ref": "authorization:synthetic",
+        "occurred_at": "2026-10-29T09:00:00+00:00",
+        "current_outcome": null,
+        "history": []
+      }
+    },
+    {
+      "scenario": "B",
+      "input": [
+        "op-1",
+        "timeout-1",
+        "2026-10-29T09:01:00+00:00",
+        "observation:synthetic-timeout"
+      ],
+      "output": true,
+      "before": {
+        "operations": [
+          [
+            "op-1",
+            "package:synthetic-v1",
+            "authorization:synthetic",
+            "2026-10-29T09:00:00+00:00"
+          ]
+        ],
+        "events": [],
+        "integrity_check": [
+          [
+            "ok"
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      "after": {
+        "operations": [
+          [
+            "op-1",
+            "package:synthetic-v1",
+            "authorization:synthetic",
+            "2026-10-29T09:00:00+00:00"
+          ]
+        ],
+        "events": [
+          [
+            1,
+            "timeout-1",
+            "op-1",
+            "UNKNOWN",
+            "2026-10-29T09:01:00+00:00",
+            "observation:synthetic-timeout",
+            null,
+            "TIMEOUT"
+          ]
+        ],
+        "integrity_check": [
+          [
+            "ok"
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      "state": {
+        "operation_id": "op-1",
+        "package_ref": "package:synthetic-v1",
+        "authorization_ref": "authorization:synthetic",
+        "occurred_at": "2026-10-29T09:00:00+00:00",
+        "current_outcome": "UNKNOWN",
+        "history": [
+          {
+            "event_id": "timeout-1",
+            "status": "UNKNOWN",
+            "occurred_at": "2026-10-29T09:01:00+00:00",
+            "evidence_ref": "observation:synthetic-timeout",
+            "registration_evidence_ref": null,
+            "reason": "TIMEOUT"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "C",
+      "input": "op-1",
+      "output": {
+        "refusal_required": true,
+        "reason": "UNRESOLVED_UNKNOWN",
+        "prior_operation_id": "op-1",
+        "execution_authorized": false,
+        "retry_permitted": false,
+        "resolution_references": []
+      },
+      "before": {
+        "operations": [
+          [
+            "op-1",
+            "package:synthetic-v1",
+            "authorization:synthetic",
+            "2026-10-29T09:00:00+00:00"
+          ]
+        ],
+        "events": [
+          [
+            1,
+            "timeout-1",
+            "op-1",
+            "UNKNOWN",
+            "2026-10-29T09:01:00+00:00",
+            "observation:synthetic-timeout",
+            null,
+            "TIMEOUT"
+          ]
+        ],
+        "integrity_check": [
+          [
+            "ok"
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      "after": {
+        "operations": [
+          [
+            "op-1",
+            "package:synthetic-v1",
+            "authorization:synthetic",
+            "2026-10-29T09:00:00+00:00"
+          ]
+        ],
+        "events": [
+          [
+            1,
+            "timeout-1",
+            "op-1",
+            "UNKNOWN",
+            "2026-10-29T09:01:00+00:00",
+            "observation:synthetic-timeout",
+            null,
+            "TIMEOUT"
+          ]
+        ],
+        "integrity_check": [
+          [
+            "ok"
+          ]
+        ],
+        "foreign_key_check": []
+      }
+    },
+    {
+      "scenario": "D",
+      "input": "fresh Python reader, same disposable DB",
+      "output": {
+        "operation": {
+          "authorization_ref": "authorization:synthetic",
+          "current_outcome": "UNKNOWN",
+          "history": [
+            {
+              "event_id": "timeout-1",
+              "evidence_ref": "observation:synthetic-timeout",
+              "occurred_at": "2026-10-29T09:01:00+00:00",
+              "reason": "TIMEOUT",
+              "registration_evidence_ref": null,
+              "status": "UNKNOWN"
+            }
+          ],
+          "occurred_at": "2026-10-29T09:00:00+00:00",
+          "operation_id": "op-1",
+          "package_ref": "package:synthetic-v1"
+        },
+        "repeat": {
+          "execution_authorized": false,
+          "prior_operation_id": "op-1",
+          "reason": "UNRESOLVED_UNKNOWN",
+          "refusal_required": true,
+          "resolution_references": [],
+          "retry_permitted": false
+        }
+      },
+      "exit_code": 0,
+      "before": {
+        "operations": [
+          [
+            "op-1",
+            "package:synthetic-v1",
+            "authorization:synthetic",
+            "2026-10-29T09:00:00+00:00"
+          ]
+        ],
+        "events": [
+          [
+            1,
+            "timeout-1",
+            "op-1",
+            "UNKNOWN",
+            "2026-10-29T09:01:00+00:00",
+            "observation:synthetic-timeout",
+            null,
+            "TIMEOUT"
+          ]
+        ],
+        "integrity_check": [
+          [
+            "ok"
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      "after": {
+        "operations": [
+          [
+            "op-1",
+            "package:synthetic-v1",
+            "authorization:synthetic",
+            "2026-10-29T09:00:00+00:00"
+          ]
+        ],
+        "events": [
+          [
+            1,
+            "timeout-1",
+            "op-1",
+            "UNKNOWN",
+            "2026-10-29T09:01:00+00:00",
+            "observation:synthetic-timeout",
+            null,
+            "TIMEOUT"
+          ]
+        ],
+        "integrity_check": [
+          [
+            "ok"
+          ]
+        ],
+        "foreign_key_check": []
+      }
+    },
+    {
+      "scenario": "E",
+      "input": "document:unvalidated-note",
+      "output": {
+        "refusal_required": true,
+        "reason": "UNRESOLVED_UNKNOWN",
+        "prior_operation_id": "op-1",
+        "execution_authorized": false,
+        "retry_permitted": false,
+        "resolution_references": [
+          "document:unvalidated-note"
+        ]
+      },
+      "before": {
+        "operations": [
+          [
+            "op-1",
+            "package:synthetic-v1",
+            "authorization:synthetic",
+            "2026-10-29T09:00:00+00:00"
+          ]
+        ],
+        "events": [
+          [
+            1,
+            "timeout-1",
+            "op-1",
+            "UNKNOWN",
+            "2026-10-29T09:01:00+00:00",
+            "observation:synthetic-timeout",
+            null,
+            "TIMEOUT"
+          ]
+        ],
+        "integrity_check": [
+          [
+            "ok"
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      "after": {
+        "operations": [
+          [
+            "op-1",
+            "package:synthetic-v1",
+            "authorization:synthetic",
+            "2026-10-29T09:00:00+00:00"
+          ]
+        ],
+        "events": [
+          [
+            1,
+            "timeout-1",
+            "op-1",
+            "UNKNOWN",
+            "2026-10-29T09:01:00+00:00",
+            "observation:synthetic-timeout",
+            null,
+            "TIMEOUT"
+          ],
+          [
+            2,
+            "note-1",
+            "op-1",
+            null,
+            "2026-10-29T09:01:00+00:00",
+            "document:unvalidated-note",
+            null,
+            "UNVALIDATED_RESOLUTION_REFERENCE"
+          ]
+        ],
+        "integrity_check": [
+          [
+            "ok"
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      "state": {
+        "operation_id": "op-1",
+        "package_ref": "package:synthetic-v1",
+        "authorization_ref": "authorization:synthetic",
+        "occurred_at": "2026-10-29T09:00:00+00:00",
+        "current_outcome": "UNKNOWN",
+        "history": [
+          {
+            "event_id": "timeout-1",
+            "status": "UNKNOWN",
+            "occurred_at": "2026-10-29T09:01:00+00:00",
+            "evidence_ref": "observation:synthetic-timeout",
+            "registration_evidence_ref": null,
+            "reason": "TIMEOUT"
+          },
+          {
+            "event_id": "note-1",
+            "status": null,
+            "occurred_at": "2026-10-29T09:01:00+00:00",
+            "evidence_ref": "document:unvalidated-note",
+            "registration_evidence_ref": null,
+            "reason": "UNVALIDATED_RESOLUTION_REFERENCE"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "F",
+      "input": "exact replay plus contradictory receipt",
+      "output": {
+        "duplicate_inserted": false,
+        "conflict_rejected": "Contradictory observation; positive transitions are outside this prototype"
+      },
+      "before": {
+        "operations": [
+          [
+            "op-1",
+            "package:synthetic-v1",
+            "authorization:synthetic",
+            "2026-10-29T09:00:00+00:00"
+          ]
+        ],
+        "events": [
+          [
+            1,
+            "timeout-1",
+            "op-1",
+            "UNKNOWN",
+            "2026-10-29T09:01:00+00:00",
+            "observation:synthetic-timeout",
+            null,
+            "TIMEOUT"
+          ],
+          [
+            2,
+            "note-1",
+            "op-1",
+            null,
+            "2026-10-29T09:01:00+00:00",
+            "document:unvalidated-note",
+            null,
+            "UNVALIDATED_RESOLUTION_REFERENCE"
+          ]
+        ],
+        "integrity_check": [
+          [
+            "ok"
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      "after": {
+        "operations": [
+          [
+            "op-1",
+            "package:synthetic-v1",
+            "authorization:synthetic",
+            "2026-10-29T09:00:00+00:00"
+          ]
+        ],
+        "events": [
+          [
+            1,
+            "timeout-1",
+            "op-1",
+            "UNKNOWN",
+            "2026-10-29T09:01:00+00:00",
+            "observation:synthetic-timeout",
+            null,
+            "TIMEOUT"
+          ],
+          [
+            2,
+            "note-1",
+            "op-1",
+            null,
+            "2026-10-29T09:01:00+00:00",
+            "document:unvalidated-note",
+            null,
+            "UNVALIDATED_RESOLUTION_REFERENCE"
+          ]
+        ],
+        "integrity_check": [
+          [
+            "ok"
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      "state": {
+        "operation_id": "op-1",
+        "package_ref": "package:synthetic-v1",
+        "authorization_ref": "authorization:synthetic",
+        "occurred_at": "2026-10-29T09:00:00+00:00",
+        "current_outcome": "UNKNOWN",
+        "history": [
+          {
+            "event_id": "timeout-1",
+            "status": "UNKNOWN",
+            "occurred_at": "2026-10-29T09:01:00+00:00",
+            "evidence_ref": "observation:synthetic-timeout",
+            "registration_evidence_ref": null,
+            "reason": "TIMEOUT"
+          },
+          {
+            "event_id": "note-1",
+            "status": null,
+            "occurred_at": "2026-10-29T09:01:00+00:00",
+            "evidence_ref": "document:unvalidated-note",
+            "registration_evidence_ref": null,
+            "reason": "UNVALIDATED_RESOLUTION_REFERENCE"
+          }
+        ]
+      }
+    }
+  ]
+}

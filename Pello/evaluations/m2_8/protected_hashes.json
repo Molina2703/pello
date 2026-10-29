@@ -1,0 +1,11 @@
+{
+  "phase": "M2.8",
+  "status": "tester_corrected_sqlite_handle_closure_not_reexecuted",
+  "algorithm": "sha256",
+  "original_manifest_sha256": "08b238ce8793dc45f9ff14fcbceb40dc607bd6269c1c2c6ca15bf1d72c6f0991",
+  "sha256": {
+    "test_acceptance.py": "9b171f9680bc9cf10f576d372bca3a0043e7a1beb6ea9e63f1fa4b1cfe4698be",
+    "restart_probe.py": "3a2d5aa62c6473e8be5fe987e8409ae5085ffea3f21c8ffb5e8e7d9579915f77",
+    "PROTECTED_TEST_PLAN.md": "b66efab102f1901f0ac77dd64fa701864160d12b35f096eceb5a971e384b26c2"
+  }
+}

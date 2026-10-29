@@ -1,0 +1,10 @@
+{
+  "phase": "M2.8",
+  "status": "frozen_before_implementation_not_executed",
+  "algorithm": "sha256",
+  "sha256": {
+    "test_acceptance.py": "cdaa3c7e0b26cef15bfab38aa15dff0734579f80ec8a87c5dde01511b90c610d",
+    "restart_probe.py": "3a2d5aa62c6473e8be5fe987e8409ae5085ffea3f21c8ffb5e8e7d9579915f77",
+    "PROTECTED_TEST_PLAN.md": "6216c02f109686487ff2e18d5c31ef6cb9abb55dac65dcd8db21918802cf13df"
+  }
+}
