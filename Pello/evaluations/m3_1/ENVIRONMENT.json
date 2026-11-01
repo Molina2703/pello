@@ -1,0 +1,11 @@
+{
+  "temporary_support_root": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\pello-m31-offline-36e262bb61d7474abb2ed4f0ce1f2c5c",
+  "CODEX_HOME": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\pello-m31-offline-36e262bb61d7474abb2ed4f0ce1f2c5c\\codex-home",
+  "git_empty": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\pello-m31-offline-36e262bb61d7474abb2ed4f0ce1f2c5c\\git-empty",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "PYTHONUTF8": "1",
+  "PYTHONPATH": "tests;.",
+  "git_controls": "Clear inherited GIT_*; GIT_CONFIG_NOSYSTEM=1; GIT_CONFIG_GLOBAL=NUL; GIT_ATTR_NOSYSTEM=1; process config hooksPath/templateDir empty, attributesFile=NUL, commit.gpgsign=false, core.autocrlf=false",
+  "generated_code": "Only pre-existing trusted regression fixtures may execute; no model output",
+  "historical_ignored_fixture_sha256": "3f808e410422c2c6304a9a40882d5572e50d51ec338fc784d1bb771fc82a23e5"
+}

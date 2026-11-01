@@ -1,0 +1,23 @@
+{
+  "command": ".venv/Scripts/python.exe -B -m unittest evaluations.m2_2.test_lineage evaluations.m2_3.test_security evaluations.m2_3.test_scope_acceptance evaluations.m2_7.test_acceptance -v",
+  "arguments": [
+    "-B",
+    "-m",
+    "unittest",
+    "evaluations.m2_2.test_lineage",
+    "evaluations.m2_3.test_security",
+    "evaluations.m2_3.test_scope_acceptance",
+    "evaluations.m2_7.test_acceptance",
+    "-v"
+  ],
+  "cwd": "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello",
+  "start_utc": "2026-11-01T18:34:58.0593875Z",
+  "end_utc": "2026-11-01T18:35:28.4751888Z",
+  "duration_seconds": 30.3637811,
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 360,
+  "test_count": 28,
+  "unittest_seconds": 28.845,
+  "log_tail": "tionAcceptance.test_all_consumers_and_dependency_gate) ... ok\r\ntest_fresh_process_and_conservative_production_reconstruction (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_fresh_process_and_conservative_production_reconstruction) ... ok\r\ntest_invalid_lineage_and_changed_node_rejected (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_invalid_lineage_and_changed_node_rejected) ... ok\r\ntest_invalid_registration_and_replay_fail_closed (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_invalid_registration_and_replay_fail_closed) ... ok\r\ntest_offline_manifest_cannot_enter_execution (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_offline_manifest_cannot_enter_execution) ... ok\r\ntest_original_baseline_and_original_obligations_preserved (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_original_baseline_and_original_obligations_preserved) ... ok\r\ntest_other_branches_and_external_permissions (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_other_branches_and_external_permissions) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 28 tests in 28.845s\r\n\r\nOK\r\n"
+}

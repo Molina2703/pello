@@ -1,0 +1,25 @@
+{
+  "command": ".venv/Scripts/python.exe -B -m unittest tests.test_product_planning tests.test_product_plan_recovery tests.test_planning_model_recovery tests.test_planning_graph tests.test_authorization_schema_contract tests.test_architecture_schema_contract -v",
+  "arguments": [
+    "-B",
+    "-m",
+    "unittest",
+    "tests.test_product_planning",
+    "tests.test_product_plan_recovery",
+    "tests.test_planning_model_recovery",
+    "tests.test_planning_graph",
+    "tests.test_authorization_schema_contract",
+    "tests.test_architecture_schema_contract",
+    "-v"
+  ],
+  "cwd": "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello",
+  "start_utc": "2026-11-01T18:34:58.5968636Z",
+  "end_utc": "2026-11-01T18:35:28.0547896Z",
+  "duration_seconds": 29.4006461,
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 300,
+  "test_count": 58,
+  "unittest_seconds": 27.735,
+  "log_tail": "k\r\ntest_ordinary_local_functionality_does_not_inherit_authorization_requirement (tests.test_authorization_schema_contract.AuthorizationSchemaContractTests.test_ordinary_local_functionality_does_not_inherit_authorization_requirement) ... ok\r\ntest_sdk_output_schema_explains_cross_field_guard_and_non_grant_meaning (tests.test_authorization_schema_contract.AuthorizationSchemaContractTests.test_sdk_output_schema_explains_cross_field_guard_and_non_grant_meaning) ... ok\r\ntest_business_rule_globalization_and_unknown_resource_guards_are_unchanged (tests.test_architecture_schema_contract.ArchitectureSchemaContractTests.test_business_rule_globalization_and_unknown_resource_guards_are_unchanged) ... ok\r\ntest_schema_distinguishes_provided_inputs_from_availability_gates (tests.test_architecture_schema_contract.ArchitectureSchemaContractTests.test_schema_distinguishes_provided_inputs_from_availability_gates) ... ok\r\ntest_schema_explains_global_category_restriction (tests.test_architecture_schema_contract.ArchitectureSchemaContractTests.test_schema_explains_global_category_restriction) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 58 tests in 27.735s\r\n\r\nOK\r\n"
+}

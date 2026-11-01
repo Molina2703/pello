@@ -1,0 +1,21 @@
+{
+  "command": ".venv/Scripts/python.exe -B -m unittest discover -s tests",
+  "arguments": [
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests"
+  ],
+  "cwd": "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello",
+  "start_utc": "2026-11-01T18:35:32.7052026Z",
+  "end_utc": "2026-11-01T18:40:24.2699035Z",
+  "duration_seconds": 291.5152989,
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 600,
+  "test_count": 301,
+  "unittest_seconds": 289.414,
+  "log_tail": ".............................................................................................................................................................................................................................................................................................................\r\n----------------------------------------------------------------------\r\nRan 301 tests in 289.414s\r\n\r\nOK\r\n"
+}

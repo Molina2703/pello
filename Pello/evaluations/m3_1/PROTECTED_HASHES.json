@@ -1,0 +1,15 @@
+{
+  "phase": "M3.1",
+  "status": "TESTER_FROZEN_BEFORE_PRODUCTION_IMPLEMENTATION_UNEXECUTED",
+  "tester": "/root/m31_tester",
+  "frozen_at_utc": "2026-11-01T18:32:24.7644417Z",
+  "algorithm": "sha256",
+  "preimplementation_source_sha256": "02e4da268ce779e5d36d8fff2e4821c0dcf9fa893ba18927ec58bddca52aa709",
+  "sha256": {
+    "tests/test_m31_schema_compatibility.py": "39c473465a630f737766173295f507877cf86bcebbd4d2a843306a73ac4eb1d5",
+    "evaluations/m3_1_schema_repair/TEST_PLAN.md": "4075ccc29fecc12061a9c42c9b029ff32755f6f7111accc29f00b881914abc8b",
+    "evaluations/m3_1/TESTER_CONTRACT.md": "76554552aa1428111ca7d35053ccb615e02f21e32e236361cb801498d2b66f2b"
+  },
+  "corrections": [],
+  "protection": "Logical Tester ownership and SHA256; no OS enforced write protection claimed."
+}

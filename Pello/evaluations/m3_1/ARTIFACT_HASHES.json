@@ -1,0 +1,33 @@
+{
+  "algorithm": "sha256",
+  "status": "FINAL_REVIEWED_OFFLINE_RESULT_BEFORE_LOCAL_CHECKPOINT",
+  "files": {
+    "evaluations/m3_1/acceptance/result.json": "6af40618ef7be40baf10638e4d09cc0d6625891c2456660bf478e1ba3ea0bbca",
+    "evaluations/m3_1/acceptance/stderr.log": "5a832a6917d21cd0d600d7f0910a5ba09c76e019ad8e824d79dbab24df755512",
+    "evaluations/m3_1/acceptance/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluations/m3_1/CHECKPOINT_PREPARATION.md": "bcc73ebfdd42ee817050bba97e5edf85afe54da2eb0e32318848e2308510de34",
+    "evaluations/m3_1/ENVIRONMENT.json": "882e180188653e47a8638c7cc978a46a0eff11806c66a790fe23b675df347ab0",
+    "evaluations/m3_1/full_suite/result.json": "ca8506823be455abceba7fe8adf44d3317d9c5d9bc09e5636a78cd85954bbc82",
+    "evaluations/m3_1/full_suite/stderr.log": "0d81f9fa90db132c5813e340a9c38a21b56fb6caa972df34e67d305bcb4e0317",
+    "evaluations/m3_1/full_suite/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluations/m3_1/historical_safeguards/result.json": "8fbcf262c438a7e12b95f2eeb7b8988cd3cdc80c433591d18fa8c0a86fdf0854",
+    "evaluations/m3_1/historical_safeguards/stderr.log": "43e6a195750db6c3d9711a00fafda611f461c34daa50584f1876a746a21854dc",
+    "evaluations/m3_1/historical_safeguards/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluations/m3_1/INDEPENDENT_REVIEW.md": "f9d85d4040ebd125c4870fccedea3138e55427b98a41f9cdc2598c561bc45c7d",
+    "evaluations/m3_1/NEXT_STEP.md": "996152c3cefff4ad4bbbad1bc1a5c2510e71d5763d5eb7c30c5d786a81a1e6b1",
+    "evaluations/m3_1/planning_recovery/result.json": "4d17de42cb85a500b81cfa1179475a7107cfc4d69836bd1e5521285c3e9ca145",
+    "evaluations/m3_1/planning_recovery/stderr.log": "3495efc92edaf8bc4cba0180078efee43753b8b18e80b12e7dbf70c95715c61e",
+    "evaluations/m3_1/planning_recovery/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluations/m3_1/PREEXISTING_HASHES.json": "d2031ce840672b6f8779f5150cc05695ce043692d68aa2a3d4b2b1bc0cb22cc9",
+    "evaluations/m3_1/PRESERVATION_AUDIT.json": "d9759df1e0826575b514c1e8f5f37d060d171efb014dbb8346ea338927418e85",
+    "evaluations/m3_1/PROTECTED_HASHES.json": "923cc5ee8f213332aa518d2bd967d6432d6aef58e90ffd3ce650b76d8f27936e",
+    "evaluations/m3_1/REPORT.md": "c8b0d40ae2370cde5847351c3a85e741c5a05c6c009548ae370f312e8295aaa7",
+    "evaluations/m3_1/SECURITY_REVIEW.md": "a92c5fe72d00627bb090c4ae3c3230adbd5055788895cbdb7916324b3f3cfbc5",
+    "evaluations/m3_1/SOURCE_DIFF.md": "15d0a3a36ecf0effb9647b1b85300bdd6aa3132739b738c2ec16563618e1b5e8",
+    "evaluations/m3_1/TEST_RESULTS.md": "57d0ab6377329dfd5f93ff4298d25674321976fa7e76c5eb650b8d732d0a6980",
+    "evaluations/m3_1/TESTER_CONTRACT.md": "76554552aa1428111ca7d35053ccb615e02f21e32e236361cb801498d2b66f2b",
+    "athis_autopilot/product_planning.py": "d5027a84e42b328c294fa833b35246fa07be75299875d47cb369e00ddbb05083",
+    "tests/test_m31_schema_compatibility.py": "39c473465a630f737766173295f507877cf86bcebbd4d2a843306a73ac4eb1d5"
+  },
+  "self_hash": "Excluded to avoid recursion; Git checkpoint binds this inventory."
+}

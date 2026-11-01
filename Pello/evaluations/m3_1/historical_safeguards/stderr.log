@@ -1,0 +1,33 @@
+test_duplicate_normalized_behavior_is_rejected (evaluations.m2_2.test_lineage.BehavioralLineageChecks.test_duplicate_normalized_behavior_is_rejected) ... ok
+test_fail_closed_for_bad_lineage (evaluations.m2_2.test_lineage.BehavioralLineageChecks.test_fail_closed_for_bad_lineage) ... ok
+test_legacy_serialization_is_unchanged (evaluations.m2_2.test_lineage.BehavioralLineageChecks.test_legacy_serialization_is_unchanged) ... ok
+test_missing_inherited_issue_on_reload_is_rejected (evaluations.m2_2.test_lineage.BehavioralLineageChecks.test_missing_inherited_issue_on_reload_is_rejected) ... ok
+test_stable_relationship_and_blocking_issue_inheritance (evaluations.m2_2.test_lineage.BehavioralLineageChecks.test_stable_relationship_and_blocking_issue_inheritance) ... ok
+test_authoritative_analysis_revision_and_joint_marker_loss (evaluations.m2_3.test_security.AdditionalSecurity.test_authoritative_analysis_revision_and_joint_marker_loss) ... ok
+test_matching_untrusted_witness_origin_rejected (evaluations.m2_3.test_security.AdditionalSecurity.test_matching_untrusted_witness_origin_rejected) ... ok
+test_operation_provenance_missing_state_and_STOP (evaluations.m2_3.test_security.AdditionalSecurity.test_operation_provenance_missing_state_and_STOP) ... ok
+test_production_persist_and_reconstruct_remain_conservative (evaluations.m2_3.test_security.AdditionalSecurity.test_production_persist_and_reconstruct_remain_conservative) ... ok
+test_saved_offline_result_stripping_and_resume_rejected (evaluations.m2_3.test_security.AdditionalSecurity.test_saved_offline_result_stripping_and_resume_rejected) ... ok
+test_strict_versions_duplicate_evidence_and_decisions (evaluations.m2_3.test_security.AdditionalSecurity.test_strict_versions_duplicate_evidence_and_decisions) ... ok
+test_A_baseline_and_raw_json_not_authority (evaluations.m2_3.test_scope_acceptance.ScopeAcceptance.test_A_baseline_and_raw_json_not_authority) ... ok
+test_B_I_untrusted_origins_and_malformed_decisions (evaluations.m2_3.test_scope_acceptance.ScopeAcceptance.test_B_I_untrusted_origins_and_malformed_decisions) ... ok
+test_C_D_E_all_consumers_and_commercial_integrity (evaluations.m2_3.test_scope_acceptance.ScopeAcceptance.test_C_D_E_all_consumers_and_commercial_integrity) ... ok
+test_C_parent_remaining_hit_and_source_related_cannot_release (evaluations.m2_3.test_scope_acceptance.ScopeAcceptance.test_C_parent_remaining_hit_and_source_related_cannot_release) ... ok
+test_F_G_H_L_untouched_gates_and_approval (evaluations.m2_3.test_scope_acceptance.ScopeAcceptance.test_F_G_H_L_untouched_gates_and_approval) ... ok
+test_I_modified_inputs_stripped_markers_and_replay (evaluations.m2_3.test_scope_acceptance.ScopeAcceptance.test_I_modified_inputs_stripped_markers_and_replay) ... ok
+test_I_tampering_after_witness_and_conflicts (evaluations.m2_3.test_scope_acceptance.ScopeAcceptance.test_I_tampering_after_witness_and_conflicts) ... ok
+test_J_fresh_process_and_production_ignores_review (evaluations.m2_3.test_scope_acceptance.ScopeAcceptance.test_J_fresh_process_and_production_ignores_review) ... ok
+test_L_offline_manifest_rejected_by_execution (evaluations.m2_3.test_scope_acceptance.ScopeAcceptance.test_L_offline_manifest_rejected_by_execution) ... ok
+test_K_unrelated_local_and_positive_scope (evaluations.m2_3.test_scope_acceptance.SyntheticGeneralization.test_K_unrelated_local_and_positive_scope) ... ok
+test_all_consumers_and_dependency_gate (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_all_consumers_and_dependency_gate) ... ok
+test_fresh_process_and_conservative_production_reconstruction (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_fresh_process_and_conservative_production_reconstruction) ... ok
+test_invalid_lineage_and_changed_node_rejected (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_invalid_lineage_and_changed_node_rejected) ... ok
+test_invalid_registration_and_replay_fail_closed (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_invalid_registration_and_replay_fail_closed) ... ok
+test_offline_manifest_cannot_enter_execution (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_offline_manifest_cannot_enter_execution) ... ok
+test_original_baseline_and_original_obligations_preserved (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_original_baseline_and_original_obligations_preserved) ... ok
+test_other_branches_and_external_permissions (evaluations.m2_7.test_acceptance.R32DecompositionAcceptance.test_other_branches_and_external_permissions) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 28.845s
+
+OK

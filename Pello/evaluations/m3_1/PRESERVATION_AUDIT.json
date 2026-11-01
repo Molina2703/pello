@@ -1,0 +1,24 @@
+{
+  "baseline_count": 3345,
+  "unchanged": 3344,
+  "missing": [],
+  "changed": [
+    {
+      "path": "Pello/athis_autopilot/product_planning.py",
+      "before": "02e4da268ce779e5d36d8fff2e4821c0dcf9fa893ba18927ec58bddca52aa709",
+      "after": "d5027a84e42b328c294fa833b35246fa07be75299875d47cb369e00ddbb05083",
+      "authorized": true
+    }
+  ],
+  "m3_original_manifest_unchanged_entries": 41,
+  "m3_current_source_differences": [
+    {
+      "path": "athis_autopilot/product_planning.py",
+      "authorized_current_core_change": true
+    }
+  ],
+  "ignored_fixture_sha256": "3f808e410422c2c6304a9a40882d5572e50d51ec338fc784d1bb771fc82a23e5",
+  "ignored_fixture_unchanged": true,
+  "protected_test_sha256": "39c473465a630f737766173295f507877cf86bcebbd4d2a843306a73ac4eb1d5",
+  "unexpected_changes": 0
+}

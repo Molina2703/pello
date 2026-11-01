@@ -1,0 +1,3 @@
+# Local checkpoint preparation
+
+The first staged `git diff --cached --check` exited nonzero because SOURCE_DIFF.md contained two space-only context lines inside its quoted diff (lines13 and110). No commit was created. The display document's trailing whitespace was removed; production source and protected tests were unchanged. No tests were rerun for this documentation formatting correction. Git's existing autocrlf warnings describe possible future checkout conversion; no global setting was changed.
