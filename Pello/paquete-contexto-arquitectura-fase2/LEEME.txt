@@ -1,0 +1,18 @@
+PAQUETE DE CONTEXTO — PELLO FASE 2 Y ARQUITECTURA
+Fecha: 24 de octubre de 2026
+
+Empieza por INFORME-ARQUITECTURA-FASE2.md. Explica qué se probó, qué necesidad
+cubre Pello hoy, la arquitectura efectiva, los cambios respecto a instalación/
+Fase 1 y las preguntas abiertas para discutir el diseño.
+
+Contenido:
+- documentacion/: estado, decisiones, plan, reportes y especificación de alcance.
+- fuentes/: módulos principales y fixture de aceptación de Fase 2.
+- evidencia/fase2-ciclo-real/: ciclo REAL SDK VERIFIED (3 turnos, 12 pruebas) y hashes.
+- evidencia/fase1-instalacion-y-smoke/: evidencia del smoke real SDK de Fase 1.
+- evidencia/tests-locales/: salida de 43 pruebas locales y reapertura.
+
+El ciclo real usó datos ficticios. Los archivos representan una instantánea del
+proyecto al 24-oct-2026. No se incluyen .venv, base SQLite operacional,
+credenciales ni configuración privada. Los IDs de hilos/turnos se incluyen
+para correlacionar con evidencia.
