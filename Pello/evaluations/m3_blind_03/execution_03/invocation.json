@@ -1,0 +1,21 @@
+{
+  "mode": "Runtime",
+  "executable": "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello\\.venv\\Scripts\\python.exe",
+  "arguments": [
+    "-B",
+    "-m",
+    "evaluations.m3_blind_03.run_trial",
+    "--runtime-go",
+    "M3-BLIND-03-V1"
+  ],
+  "cwd": "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello",
+  "start_utc": "2026-11-17T05:14:33.1691171Z",
+  "end_utc": "2026-11-17T05:29:43.2556627Z",
+  "duration_seconds": 910.0776463,
+  "wall_limit_seconds": 5400,
+  "watchdog_expired": false,
+  "process_id": 1852,
+  "process_exited": true,
+  "exit_code": 1,
+  "manifest_sha256": "39e9e0b8a25cae1744184a7456f9bd55e42a2e3f71bd03cc118e9a48cb9c4163"
+}

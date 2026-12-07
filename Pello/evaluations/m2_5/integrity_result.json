@@ -1,0 +1,21 @@
+{
+  "baseline_files": 4926,
+  "changed": [],
+  "mtime_changed": [],
+  "errors": [],
+  "unexpected_additions": [],
+  "external_config_acl_changes": [],
+  "preexisting_files_unchanged": true,
+  "config_acl_unchanged": true,
+  "branch": "codex/pello-phase3c",
+  "head": "8a2103108f2884524f013a2ab05a7484d2ffe2c4",
+  "branch_unchanged": true,
+  "head_unchanged": true,
+  "tracked_diff": "",
+  "excluded_environments": [
+    ".git",
+    ".venv",
+    ".setup-repro",
+    "node_modules"
+  ]
+}

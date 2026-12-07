@@ -1,0 +1,6 @@
+{
+  "core_timeout_seconds": 900,
+  "native_core_full_budget_seconds": 900,
+  "native_core_short_budget_seconds": 120,
+  "overall_wall_seconds": 5400
+}

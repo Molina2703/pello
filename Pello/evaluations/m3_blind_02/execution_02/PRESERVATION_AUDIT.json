@@ -1,0 +1,10 @@
+{
+  "parent_head": "623c77210a4ce72a22e1c55cae498866fa44ba08",
+  "tracked_worktree_and_index_clean": true,
+  "frozen_manifest_sha256": "a2716a8b364a95d1a99a6c598bd5b1ab44723ad5f5b42d256482325d05e06103",
+  "frozen_entries_verified": 77,
+  "probe_interpreter_matches": true,
+  "preflight_evidence_entries_verified": 21,
+  "trial01_runtime_evidence_entries_verified": 37,
+  "scope": "One recorded runtime invocation and read-only post-run inspection, with archival copies"
+}

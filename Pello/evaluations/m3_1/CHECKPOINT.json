@@ -1,0 +1,14 @@
+{
+  "commit_sha": "623c77210a4ce72a22e1c55cae498866fa44ba08",
+  "parent_sha": "a5b9019780bb7900a8cd72caea1c9b422833d12a",
+  "subject": "Repair versioned planning output schema compatibility",
+  "source_blob": "4a53b1feaf2a878db81f984d85f1f211b3b3a425",
+  "test_blob": "e57756c183c0f70c58cd7ffb4f604b8d8026525e",
+  "source_worktree_sha256": "d5027a84e42b328c294fa833b35246fa07be75299875d47cb369e00ddbb05083",
+  "protected_test_sha256": "39c473465a630f737766173295f507877cf86bcebbd4d2a843306a73ac4eb1d5",
+  "artifact_inventory_sha256": "8d5ca0d6cda554550869ce270cd22c4afba8d99af4fcd320d0e5cf023d64fa6e",
+  "artifact_inventory_matches": true,
+  "pushed": false,
+  "merged": false,
+  "receipt_status": "Post-commit local receipt; intentionally not part of the commit it identifies."
+}

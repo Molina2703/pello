@@ -1,0 +1,30 @@
+# M3 Run 03 independent static safety review
+
+**GO_STATIC_RUN_03** for the exact candidate below. The owner authorized one fresh planning attempt after independent review and successful preflight. This review used source inspection and byte hashing. Execution results are pending.
+
+| Reviewed file | SHA-256 |
+| --- | --- |
+| `evaluations/m3_blind_03/run_trial.py` | `f3c7bb16d9c53d300b145e67ca4e9e47147e453812b7fd6a1c604d15c30c45d5` |
+| `evaluations/m3_blind_03/reconstruct.py` | `a5ca6065cf3272f05e4011fee1a9d4b4abedb900ab7185053dfd1d66192c41f3` |
+| `evaluations/m3_blind_03/launch.ps1` | `2281876957f59708c1aa8ddc9bf5ac38572758ed1ca9f5effdb424aea09ac041` |
+| `athis_autopilot/product_planning.py` | `d5027a84e42b328c294fa833b35246fa07be75299875d47cb369e00ddbb05083` |
+| `athis_autopilot/ai_supervisor.py` | `5564cae7876f6361a51d81bd9083523105857b88c770f2b6393b2a59647ae811` |
+| `athis_autopilot/engines.py` | `d68c95b53f9d39cc7cb4454fd026c700f95ea9183a853d7e98d7b31e107f664f` |
+
+Reviewed by `/root/static_safety`, separate from the candidate author. The Core source matches the M3.1 worktree recorded at checkpoint `623c77210a4ce72a22e1c55cae498866fa44ba08`. The Run 03 launcher validates the supplied manifest hash, the frozen files and the fixed probe interpreter. The driver compares the manifest limits to its constants. The Runtime mode also requires a successful Preflight invocation with the same manifest SHA-256 and an unused runtime evidence directory. The scoped GO follows these reviewed bytes and the two modes recorded in the execution protocol. [Execution protocol](EXECUTION_PROTOCOL.md)
+
+## Time limits and operation state
+
+The live driver constructs `ProductPlanningCore(timeout=900)`, within the accepted 1–900 second range. `_sdk_timeout` returns the lesser of that value and the remaining native project deadline. The driver clamps that result again by remaining overall time and passes it to `SDKBackend.run`. The existing backend forwards the value to `run_codex`, which supplies it to `CodexWorkerProcess.execute` and its `responses.get(timeout=timeout)` wait. The offer to the transport and its elapsed time are recorded in `schema-transport-check.json` and `sdk-wait.json`, respectively. Preflight exercises the native deadline helper with ample and shorter deadlines. That check verifies local bound calculation. The live wait and provider behavior require runtime evidence.
+
+The outer launcher starts its stopwatch before spawning Python and initiates process-tree termination at 5,400 seconds. The SDK wait and launcher limits are local controls. Termination, cleanup and evidence recording can add wall time, and provider completion or cancellation can remain unknown. The native planning deadline is 90 minutes from project creation. Final review retains a 40-minute native deadline, within the overall launcher limit. Prepare-only and account/model diagnostics use their existing shorter waits.
+
+Core durably reserves the operation and charges a turn before SDK submission. It rechecks the deadline and STOP, and the driver checks STOP again before transport. An expired worker wait stops the local worker tree and raises `CodexBlocked` while leaving the unsettled operation available for inspection. The run preserves the existing refusal to replay an unresolved reservation without a saved result. A bounded native architecture correction can follow an actual completed architecture response rejected by Core. The runner makes no automatic retry of a timed-out SDK request. The limits remain 22 SDK calls and 12 aggregate charged Core operations, with a final Reviewer budget bounded by 10 and the remaining charges. The inherited usage threshold acts on observed cumulative tokens between calls. The observed total can cross 400,000 on the last submitted call, and absent SDK usage remains unmeasured.
+
+## Isolation, evidence and evaluation scope
+
+The Preflight mode runs the reviewed native sandbox public-canary and two original-rubric path probes, an account/model availability check, local schema and prompt preparation and the unchanged SDK prepare-only paths. Profile verification in the worker precedes the prepare-only return, which occurs before `thread.run`. Diagnostic role threads receive empty prompts and have separate identities from live trial sessions. Live mode repeats the actual denied reads and capability checks before opening a fresh Core planning project. The selected model and effort are `gpt-6.1-sol` and high, with authenticated ChatGPT and at least 20% known remaining quota. The model's supplied-context profile is read-only, denies repository reads and disables tool and network access. Host authentication, the installed software and finite Windows path coverage remain assumptions of this boundary.
+
+The reviewed flow gives the Planner the frozen original Hemline Desk source and Core-generated context. The driver checks the initial source and known private markers before sending planning prompts. It audits the `strict-planning-output/1` reservation and schema identity before submission, then correlates available SDK receipts and role identities. Rubric contents first enter the separate final Reviewer path after planning and exact reconstruction. The Reviewer grades the original 18 critical criteria against the complete returned plan and objective evidence. Packet or remaining-charge limits can block a grade. A critical failure cannot support a validated verdict.
+
+The fixed subprocess paths are the reviewed launcher and runner, sandbox read probes, existing capability and SDK workers, local Core Git commands, and fresh-process reconstruction with inference disabled. Model output stays data throughout the reviewed path. The run writes to new TEMP projects and exclusive Run 03 evidence directories. Scoped Git controls apply to disposable repositories. Prior run state and original source and rubric serve as read-only inputs. This GO applies to planning, reconstruction and independent evaluation. It excludes customer systems, production configuration and generated-code execution.

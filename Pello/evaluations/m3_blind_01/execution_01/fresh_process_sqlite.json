@@ -1,0 +1,7 @@
+{
+  "command": "python -B -c <recorded standard-library read-only SQLite diagnostic> <native_evidence>",
+  "source": "import json, sqlite3, sys\nfrom pathlib import Path\nroot=Path(sys.argv[1])\nexpected=json.loads((root/'sqlite-export.json').read_text(encoding='utf-8'))\ncx=sqlite3.connect((root/'jobs.sqlite3').as_uri()+'?mode=ro',uri=True)\ncx.row_factory=sqlite3.Row\nobserved={name:[dict(r) for r in cx.execute('SELECT * FROM \"'+name+'\"')] for name in expected['tables']}\nintegrity=[list(r) for r in cx.execute('PRAGMA integrity_check')]\nmatched=observed==expected['tables'] and integrity==expected['integrity']\ncx.close()\nprint(json.dumps({'read_only':True,'matches_native_export':matched,'table_count':len(observed),'integrity':integrity,'operations':len(observed.get('pello_product_operations',[])),'plans':len(observed.get('pello_product_plan_history',[])),'completed_operations':sum(r['status']=='COMPLETED' for r in observed.get('pello_product_operations',[]))}))\nsys.exit(0 if matched else 1)",
+  "exit_code": 0,
+  "duration_seconds": 0.2752987,
+  "stdout": "{\"read_only\": true, \"matches_native_export\": true, \"table_count\": 13, \"integrity\": [[\"ok\"]], \"operations\": 1, \"plans\": 0, \"completed_operations\": 0}"
+}

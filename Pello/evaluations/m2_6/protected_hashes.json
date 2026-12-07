@@ -1,0 +1,8 @@
+{
+  "evaluations/m2_3/ACCEPTANCE.md": "157b2c08cd6dc2ee947e9277e78586209e0cdc0dc38e17df2a57885d309bcd53",
+  "evaluations/m2_3/fixture_support.py": "1b71c51b619468726824774f5fb75a5258d3d21120ef3bccabac16efe33214cc",
+  "evaluations/m2_3/test_scope_acceptance.py": "4cbb03ae430e1ecca04bebb664d905a966f732a0f09bb285d690b7659ebe9d6b",
+  "evaluations/m2_3/test_security.py": "b042f86cc019eae5c246cbd88d6d75f40eff45f2a8091d394353b9907345e110",
+  "evaluations/m2_2/ACCEPTANCE.md": "09431744c612bc6d2ff13a0d1413aaa8486a9091c84a4da99417dcd097912c8b",
+  "evaluations/m2_2/test_parcel_persistence.py": "e834f7082dea110ca8a7fa7eb5002c071dd0133be1064ccf10deb69a4af7f408"
+}

@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\athis_autopilot\codex_worker.py", line 225, in serve
+    exit_code = main(json.loads(line), client=client, thread_cache=threads)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\athis_autopilot\codex_worker.py", line 209, in main
+    turn = thread.run(args.prompt.read_text(encoding='utf-8'), **turn_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\.venv\Lib\site-packages\openai_codex\api.py", line 616, in run
+    return turn.run()
+           ^^^^^^^^^^
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\.venv\Lib\site-packages\openai_codex\api.py", line 841, in run
+    return _collect_turn_result(stream, turn_id=self.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\.venv\Lib\site-packages\openai_codex\_run.py", line 87, in _collect_turn_result
+    _raise_for_failed_turn(completed.turn)
+  File "C:\Users\USUARIO\OneDrive\Documents\ChatGPT\DESARROLLO PELLO\Pello\.venv\Lib\site-packages\openai_codex\_run.py", line 64, in _raise_for_failed_turn
+    raise RuntimeError(turn.error.message)
+RuntimeError: {"type":"error","error":{"message":"Invalid schema for response_format 'codex_output_schema': 'schema.required' is required to include every key in properties. Missing 'behavior_lineage'.","type":"invalid_request_error","param":"text.format.schema","code":"invalid_json_schema"},"status":400}

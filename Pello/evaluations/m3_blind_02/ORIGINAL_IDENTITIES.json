@@ -1,0 +1,17 @@
+{
+  "branch": "codex/pello-phase3c",
+  "head": "623c77210a4ce72a22e1c55cae498866fa44ba08",
+  "m31_checkpoint": "623c77210a4ce72a22e1c55cae498866fa44ba08",
+  "m31_production_source_sha256": "d5027a84e42b328c294fa833b35246fa07be75299875d47cb369e00ddbb05083",
+  "m31_test_sha256": "39c473465a630f737766173295f507877cf86bcebbd4d2a843306a73ac4eb1d5",
+  "m31_artifacts_verified": 26,
+  "trial01_manifest_sha256": "129271e136c57e9d31d117c6cb76e1bd43b96f754a297a0f7aa516d2fbc4abaa",
+  "trial01_frozen_entries_matching": 41,
+  "trial01_expected_current_difference": [
+    "athis_autopilot/product_planning.py"
+  ],
+  "trial01_runtime_inventory_verified": 37,
+  "business_spec_sha256": "f6d6cf1e11eb2c09353004bdcee953963322e9831454f7bb3518542951c95b91",
+  "private_rubric_sha256": "99c645fae26f039a65c4645479966a7058e4a8d8f5fcb0ed3e11377ec9de3574",
+  "critical_criteria": 18
+}

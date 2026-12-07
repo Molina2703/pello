@@ -1,0 +1,7 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_APPLIED_NOT_EXECUTED",
+  "base_source_sha256": "02e4da268ce779e5d36d8fff2e4821c0dcf9fa893ba18927ec58bddca52aa709",
+  "proposed_patch_sha256": "52a53ff5b0a3f4aaf01e0562ada78c0593b6916bb1d5ed6c0c6d3770946e158a",
+  "base_line_endings": "LF",
+  "proposed_source_sha256_if_original_line_endings_preserved": "8d930701ce2735e8e1179453349b3987cbe8acf8fc6dcc526c71216fb439e159"
+}

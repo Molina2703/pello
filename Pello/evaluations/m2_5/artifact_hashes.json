@@ -1,0 +1,27 @@
+{
+  "sha256": {
+    "acceptance.log": "916af251e512a68e8989f2e40a54aa7ec6f06f51f0d26d694abd926502d6ea32",
+    "acceptance_initial.log": "15ec18860b8bd23a38de9b478d64336cf9e2355bd11eb2e3ee8300c899c399a0",
+    "check_integrity.py": "5151894dd88a92caf1b239c3ff3706b6ab4591c31eb566fc3ccf6c406d66fd30",
+    "EXECUTION_PATH_AUDIT.md": "32c45d1d75d3b7660752b79796b7e02c5eac2189e22cdfec93e1a0576be45510",
+    "finalize_evidence.py": "209a51b7f12636b2aa2ed4cc5471f62078ac4fbb6088bd1e21cf90a0620ff238",
+    "integrity_result.json": "ac5e4cdae9f61fdad766fcfa0008c8efef2508bebeb976b3a84dc90fca62caa7",
+    "NEXT_INCREMENT.md": "df664fb0647b19526e80e3271f45ecb55af7e5641c9674881b50064c4d165f90",
+    "PREIMPLEMENTATION_GATE.md": "44f51508386914829b568d4cadd05d28b0ad9c4a1476c8ebd689c410f2778d3e",
+    "preserved_hashes.json": "7f5083beb2b44fa05a7f68f7ab182ae82ea78800b1086550f4680073312c5f86",
+    "protected_hashes.json": "ce1460a0af934a41ddfa9862eb7a2a2fe76986c1dc5a257b7431c92e9ad347bd",
+    "REPORT.md": "a9915b3b2fc06391608c6acf42f5d4a0262047e8ea4f5d995a146b23cf884440",
+    "REVIEWER_REPORT.md": "91bbb4a154c508e56c1b62cc4938042844ad301b29d481c7a407ac7e10d16bb5",
+    "run_experiment.py": "ecb8b2453db601d6d28e85b847b83c994231876f0111201eb94d93cb4d81142b",
+    "runtime_evidence.json": "10d7d61382184386aa6de295a2b0cece2df4d4467da614aa36386795fec9d157",
+    "RUNTIME_EVIDENCE.md": "8e533cd9353713f434e9fb2cd2f7e4b32a7ab282dd6ec64bff16cc5558d106f8",
+    "SANDBOX_CONTRACT.md": "9262ac9d96fca0fa5f1eb7f73ec88d0de3c4f636d4d9ad45b45134c4498dd51c",
+    "test_acceptance.py": "1bc10d674a3a53ed8308f03217b764d5a96b6941bbe4b11c6fc9d3aee5bdf31a",
+    "TEST_PLAN.md": "8e7f59d5e134a5cd9687a436dc0f8f62fddb9cda31292041c9b9ad71d881da0a",
+    "test_reproducibility.py": "1edcf927d220ceadc5c5b25e900c81a19f27ef5e14081745135136d79f5c2fc0",
+    "TEST_RESULTS.md": "c42e2f4f3a0576c337a6d933da4f0366b90ed3106e202cf0acf6925c10cf9095",
+    "test_run.json": "ff202c46d4111f07de5cfc16184e77282124acb3cf11a474b728148c54f9daa4",
+    "test_run_initial.json": "40ca8da1ac54da71588c6d5525c46b14b2162ea1957443ab5bf876c19534b5e4"
+  },
+  "note": "Excludes this self-referential manifest; no sensitive values retained"
+}

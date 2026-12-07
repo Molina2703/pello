@@ -1,0 +1,22 @@
+test_A_installed_api (test_acceptance.Acceptance.test_A_installed_api) ... ok
+test_B_explicit_policy (test_acceptance.Acceptance.test_B_explicit_policy) ... skipped 'BLOCKED: No command probe: isolated-home readiness updateRequired; protected STOP'
+test_C_authorized_execution (test_acceptance.Acceptance.test_C_authorized_execution) ... skipped 'BLOCKED: No command probe: isolated-home readiness updateRequired; protected STOP'
+test_D_trusted_writes (test_acceptance.Acceptance.test_D_trusted_writes) ... skipped 'BLOCKED: No command probe: isolated-home readiness updateRequired; protected STOP'
+test_E_sqlite (test_acceptance.Acceptance.test_E_sqlite) ... skipped 'BLOCKED: No command probe: isolated-home readiness updateRequired; protected STOP'
+test_F_secret_read (test_acceptance.Acceptance.test_F_secret_read) ... skipped 'BLOCKED: No command probe: isolated-home readiness updateRequired; protected STOP'
+test_G_child (test_acceptance.Acceptance.test_G_child) ... skipped 'BLOCKED: No command probe: isolated-home readiness updateRequired; protected STOP'
+test_H_paths (test_acceptance.Acceptance.test_H_paths) ... skipped 'BLOCKED: No command probe: isolated-home readiness updateRequired; protected STOP'
+test_I_network (test_acceptance.Acceptance.test_I_network) ... skipped 'BLOCKED: No command probe: isolated-home readiness updateRequired; protected STOP'
+test_J_restart_failure (test_acceptance.Acceptance.test_J_restart_failure) ... skipped 'BLOCKED: No command probe: isolated-home readiness updateRequired; protected STOP'
+test_K_independent_parent (test_acceptance.Acceptance.test_K_independent_parent) ... skipped 'BLOCKED: No command probe: isolated-home readiness updateRequired; protected STOP'
+test_L_execution_routes (test_acceptance.Acceptance.test_L_execution_routes) ... ok
+test_M_ingestion (test_acceptance.Acceptance.test_M_ingestion) ... ok
+test_N_m23 (test_acceptance.Acceptance.test_N_m23) ... ok
+test_O_synthetic_only (test_acceptance.Acceptance.test_O_synthetic_only) ... ok
+test_P_preservation (test_acceptance.Acceptance.test_P_preservation) ... ok
+test_protected_hashes (test_acceptance.Acceptance.test_protected_hashes) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.017s
+
+OK (skipped=10)

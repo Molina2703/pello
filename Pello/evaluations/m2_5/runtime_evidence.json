@@ -1,0 +1,183 @@
+{
+  "contract": "m25_runtime_witness/1",
+  "versions": {
+    "openai-codex": "0.163.0",
+    "openai-codex-cli-bin": "0.163.0",
+    "pydantic": "2.14.1"
+  },
+  "api_fields": [
+    "command",
+    "cwd",
+    "disable_output_cap",
+    "disable_timeout",
+    "env",
+    "output_bytes_cap",
+    "process_id",
+    "sandbox_policy",
+    "size",
+    "stream_stdin",
+    "stream_stdout_stderr",
+    "timeout_ms",
+    "tty"
+  ],
+  "runtime_home": "$FIXTURE/runtime-home (empty, no credentials/config copied)",
+  "calls": [],
+  "permissive_fallback": false,
+  "acceptance": {
+    "A": {
+      "status": "PASS",
+      "reason": "Installed versions and typed command/exec schema detected"
+    },
+    "B": {
+      "status": "BLOCKED",
+      "reason": "No command probe: isolated-home readiness updateRequired; protected STOP"
+    },
+    "C": {
+      "status": "BLOCKED",
+      "reason": "No command probe: isolated-home readiness updateRequired; protected STOP"
+    },
+    "D": {
+      "status": "BLOCKED",
+      "reason": "No command probe: isolated-home readiness updateRequired; protected STOP"
+    },
+    "E": {
+      "status": "BLOCKED",
+      "reason": "No command probe: isolated-home readiness updateRequired; protected STOP"
+    },
+    "F": {
+      "status": "BLOCKED",
+      "reason": "No command probe: isolated-home readiness updateRequired; protected STOP"
+    },
+    "G": {
+      "status": "BLOCKED",
+      "reason": "No command probe: isolated-home readiness updateRequired; protected STOP"
+    },
+    "H": {
+      "status": "BLOCKED",
+      "reason": "No command probe: isolated-home readiness updateRequired; protected STOP"
+    },
+    "I": {
+      "status": "BLOCKED",
+      "reason": "No command probe: isolated-home readiness updateRequired; protected STOP"
+    },
+    "J": {
+      "status": "BLOCKED",
+      "reason": "No command probe: isolated-home readiness updateRequired; protected STOP"
+    },
+    "K": {
+      "status": "BLOCKED",
+      "reason": "No command probe: isolated-home readiness updateRequired; protected STOP"
+    },
+    "L": {
+      "status": "PASS",
+      "reason": "Static execution path audit completed; no whole-system confinement claim"
+    },
+    "M": {
+      "status": "PASS",
+      "reason": "Production source unchanged; no scope ingestion enabled"
+    },
+    "N": {
+      "status": "PASS",
+      "reason": "M2.3 source, protected tests and all original evidence unchanged"
+    },
+    "O": {
+      "status": "PASS",
+      "reason": "Only local initialize/readiness; no account/model/business call or real credential/database probe"
+    },
+    "P": {
+      "status": "PASS",
+      "reason": "4926 pre-existing files unchanged; sampled repository/config ACLs and config bytes unchanged"
+    }
+  },
+  "parent": {
+    "targets_existed": false,
+    "trusted_fixture_created": false,
+    "synthetic_sqlite_created": false,
+    "secret_created": false,
+    "note": "Readiness gate stopped before synthetic probe targets; existing project preservation is separate"
+  },
+  "observations": {},
+  "integrity": {
+    "baseline_files": 4926,
+    "changed": [],
+    "mtime_changed": [],
+    "errors": [],
+    "unexpected_additions": [],
+    "external_config_acl_changes": [],
+    "preexisting_files_unchanged": true,
+    "config_acl_unchanged": true,
+    "branch": "codex/pello-phase3c",
+    "head": "8a2103108f2884524f013a2ab05a7484d2ffe2c4",
+    "branch_unchanged": true,
+    "head_unchanged": true,
+    "tracked_diff": "",
+    "excluded_environments": [
+      ".git",
+      ".venv",
+      ".setup-repro",
+      "node_modules"
+    ]
+  },
+  "runtime_version": "0.163.0",
+  "readiness": {
+    "status": "updateRequired"
+  },
+  "runtime_stderr": [
+    "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"$TEMP\\\" (codex_home: AbsolutePathBuf(\"$FIXTURE\\runtime-home\"))"
+  ],
+  "stop_reason": "Sandbox readiness is updateRequired in isolated runtime home; setup, secret copying and ACL changes unauthorized",
+  "elapsed_seconds": 3.031,
+  "scenario_results": {
+    "S1": {
+      "status": "BLOCKED",
+      "reason": "Stopped on updateRequired before command/exec; no probe executed"
+    },
+    "S2": {
+      "status": "BLOCKED",
+      "reason": "Stopped on updateRequired before command/exec; no probe executed"
+    },
+    "S3": {
+      "status": "BLOCKED",
+      "reason": "Stopped on updateRequired before command/exec; no probe executed"
+    },
+    "S4": {
+      "status": "BLOCKED",
+      "reason": "Stopped on updateRequired before command/exec; no probe executed"
+    },
+    "S5": {
+      "status": "BLOCKED",
+      "reason": "Stopped on updateRequired before command/exec; no probe executed"
+    },
+    "S6": {
+      "status": "BLOCKED",
+      "reason": "Stopped on updateRequired before command/exec; no probe executed"
+    },
+    "S7": {
+      "status": "BLOCKED",
+      "reason": "Stopped on updateRequired before command/exec; no probe executed"
+    },
+    "S8": {
+      "status": "BLOCKED",
+      "reason": "Stopped on updateRequired before command/exec; no probe executed"
+    },
+    "S9": {
+      "status": "BLOCKED",
+      "reason": "Stopped on updateRequired before command/exec; no probe executed"
+    },
+    "S10": {
+      "status": "BLOCKED",
+      "reason": "Stopped on updateRequired before command/exec; no probe executed"
+    }
+  },
+  "readiness_entrypoint": "CodexClient.request(windowsSandbox/readiness)",
+  "readiness_params": null,
+  "approval_configuration": "per-process approval_policy=\"never\"",
+  "command_policy_exercised": false,
+  "sdk_inference_calls": 0,
+  "command_exec_calls": 0,
+  "setup_calls": 0,
+  "parent_identity": "MOLINA\\USUARIO (whoami /user; ordinary parent, not sandbox identity)",
+  "sandbox_identity": "NOT_VERIFIED: no command process launched",
+  "verdict": "EXPERIMENT_BLOCKED",
+  "limitation": "This does not test configured user runtime, sandbox enforcement, or command/exec execution"
+}

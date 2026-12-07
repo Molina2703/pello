@@ -1,0 +1,21 @@
+{
+  "exit_code": 0,
+  "wall_seconds": 16.4149944,
+  "core_full_budget_seconds": 900,
+  "core_short_budget_seconds": 120,
+  "overall_wall_seconds": 5400,
+  "boundaries": [
+    true,
+    true,
+    true
+  ],
+  "authenticated": true,
+  "remaining_percent": 39,
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "distinct_diagnostic_threads": true,
+  "model_submission_receipts": 0,
+  "empty_prompts": 2,
+  "core_trial_database_exists": false,
+  "native_files_copied": 17
+}

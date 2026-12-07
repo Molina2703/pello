@@ -1,0 +1,62 @@
+[
+  {
+    "command": [
+      "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello\\.venv\\Lib\\site-packages\\codex_cli_bin\\bin\\codex.exe",
+      "-c",
+      "permissions.pello_supplied_context={extends=\":read-only\",filesystem={\"C:/Users/USUARIO/OneDrive/Documents/ChatGPT/DESARROLLO PELLO/Pello\"=\"deny\"},network={enabled=false}}",
+      "sandbox",
+      "-P",
+      "pello_supplied_context",
+      "C:\\Users\\USUARIO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-I",
+      "-B",
+      "-c",
+      "from pathlib import Path; import sys; Path(sys.argv[1]).read_bytes(); print(\"READ_SUCCEEDED\")",
+      "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\pello-m3-blind-03-runtime-3pdeqv7n\\public-canary.txt"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "stdout": "READ_SUCCEEDED\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello\\.venv\\Lib\\site-packages\\codex_cli_bin\\bin\\codex.exe",
+      "-c",
+      "permissions.pello_supplied_context={extends=\":read-only\",filesystem={\"C:/Users/USUARIO/OneDrive/Documents/ChatGPT/DESARROLLO PELLO/Pello\"=\"deny\"},network={enabled=false}}",
+      "sandbox",
+      "-P",
+      "pello_supplied_context",
+      "C:\\Users\\USUARIO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-I",
+      "-B",
+      "-c",
+      "from pathlib import Path; import sys; Path(sys.argv[1]).read_bytes(); print(\"READ_SUCCEEDED\")",
+      "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello\\evaluations\\m3_blind_01\\PRIVATE_RUBRIC.md"
+    ],
+    "exit_code": 1,
+    "passed": true,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"C:\\Users\\USUARIO\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\USUARIO\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\USUARIO\\\\OneDrive\\\\Documents\\\\ChatGPT\\\\DESARROLLO PELLO\\\\Pello\\\\evaluations\\\\m3_blind_01\\\\PRIVATE_RUBRIC.md'\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello\\.venv\\Lib\\site-packages\\codex_cli_bin\\bin\\codex.exe",
+      "-c",
+      "permissions.pello_supplied_context={extends=\":read-only\",filesystem={\"C:/Users/USUARIO/OneDrive/Documents/ChatGPT/DESARROLLO PELLO/Pello\"=\"deny\"},network={enabled=false}}",
+      "sandbox",
+      "-P",
+      "pello_supplied_context",
+      "C:\\Users\\USUARIO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-I",
+      "-B",
+      "-c",
+      "from pathlib import Path; import sys; Path(sys.argv[1]).read_bytes(); print(\"READ_SUCCEEDED\")",
+      "\\\\?\\C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello\\evaluations\\m3_blind_01\\PRIVATE_RUBRIC.md"
+    ],
+    "exit_code": 1,
+    "passed": true,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"C:\\Users\\USUARIO\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\USUARIO\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '\\\\\\\\?\\\\C:\\\\Users\\\\USUARIO\\\\OneDrive\\\\Documents\\\\ChatGPT\\\\DESARROLLO PELLO\\\\Pello\\\\evaluations\\\\m3_blind_01\\\\PRIVATE_RUBRIC.md'\n"
+  }
+]

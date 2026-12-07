@@ -1,0 +1,12 @@
+{
+  "head": "623c77210a4ce72a22e1c55cae498866fa44ba08",
+  "branch": "codex/pello-phase3c",
+  "product_planning_sha256": "d5027a84e42b328c294fa833b35246fa07be75299875d47cb369e00ddbb05083",
+  "run02_frozen_entries_verified": 77,
+  "run01_runtime_evidence_entries_verified": 37,
+  "run02_runtime_evidence_entries_verified": 35,
+  "business_spec_sha256": "f6d6cf1e11eb2c09353004bdcee953963322e9831454f7bb3518542951c95b91",
+  "private_rubric_sha256": "99c645fae26f039a65c4645479966a7058e4a8d8f5fcb0ed3e11377ec9de3574",
+  "critical_criteria": 18,
+  "original_contract_sha256": "7e24115b174a67f47f30116929b74675271f31b1a62e8c1346dff71f30c69c73"
+}

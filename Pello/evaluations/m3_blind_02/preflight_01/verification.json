@@ -1,0 +1,34 @@
+{
+  "invocation_exit": 0,
+  "wall_seconds": 19.3002207,
+  "end_utc": "2026-11-17T04:38:14.8328665Z",
+  "watchdog_expired": false,
+  "native_copy_files_equal": 16,
+  "native_probe_exit_codes": [
+    0,
+    1,
+    1
+  ],
+  "native_probes_all_pass": true,
+  "authenticated": true,
+  "remaining_percent": 72,
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "distinct_diagnostic_threads": true,
+  "diagnostic_threads": [
+    "01a1e7cc-5910-7491-ac2b-96f75328a5e1",
+    "01a1e7cc-6463-7db0-b3e3-826f88edee4c"
+  ],
+  "empty_prompt_files": 2,
+  "submission_receipts": 0,
+  "no_core_trial_db": true,
+  "preview": {
+    "characters": 10828,
+    "utf8_bytes": 10828,
+    "sha256": "5b04944fc168679b0684edbc16896009b830a7f8fd6b6f77db0e5429a230eb51",
+    "submitted": false
+  },
+  "strict_understand_objects_verified": 8,
+  "frozen_file_count": 77,
+  "runtime_evidence_exists": false
+}

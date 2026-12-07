@@ -1,0 +1,82 @@
+{
+  "command": [
+    "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-c",
+    "<source in this record>",
+    "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello\\evaluations\\m3_blind_03\\execution_03\\native_evidence",
+    "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello\\evaluations\\m3_blind_03\\preflight_01\\native_evidence"
+  ],
+  "source": "import hashlib\nimport json\nimport sqlite3\nimport sys\nfrom pathlib import Path\n\nroot, preflight = map(Path, sys.argv[1:])\nexport = json.loads((root / 'sqlite-export.json').read_text(encoding='utf-8'))\ndatabase = root / 'jobs.sqlite3'\nwal = Path(str(database) + '-wal')\nassert not wal.exists() or wal.stat().st_size == 0, 'Offline immutable read requires a settled journal'\nwith sqlite3.connect(database.resolve().as_uri() + '?mode=ro&immutable=1', uri=True) as cx:\n    cx.row_factory = sqlite3.Row\n    names = [row[0] for row in cx.execute(\n        \"SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'pello_%'\")]\n    tables = {name: [dict(row) for row in cx.execute('SELECT * FROM \"' + name + '\"')]\n              for name in names}\n    integrity = [list(row) for row in cx.execute('PRAGMA integrity_check')]\nassert tables == export['tables'] and integrity == export['integrity'] == [['ok']]\n\ndef read_json(path):\n    return json.loads(path.read_text(encoding='utf-8'))\n\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\n\nprojects = tables['pello_product_projects']\nversions = tables['pello_product_versions']\nops = tables['pello_product_operations']\nsessions = tables['pello_sessions']\nproject = next(p for p in projects if p['project_id'] == 'm3-blind-03')\nphase = root / 'projects/m3-blind-03/evidence/version-1/understand'\nsource = (root / 'projects/m3-blind-03/SPEC.md').read_bytes()\nassert sha(source) == project['source_hash']\nrecords = []\nreceipts = []\nfor submitted in sorted(root.rglob('model-turn-submitted.json')):\n    here = submitted.parent\n    receipt = read_json(submitted)\n    transport = read_json(here / 'schema-transport-check.json')\n    schema_sha = sha(json.dumps(read_json(here / 'output-schema.json'), ensure_ascii=False,\n                                sort_keys=True).encode('utf-8'))\n    assert transport['response_contract'] == 'strict-planning-output/1'\n    assert transport['journal_artifact_backend_equal'] and schema_sha == transport['schema_sha256']\n    assert any(s['thread_id'] == receipt['thread_id'] for s in sessions)\n    assert any(o['phase'] == here.name and o['role'] == receipt['role'] and\n               json.loads(o['request'])['schema_sha256'] == schema_sha for o in ops)\n    receipts.append(receipt['thread_id'])\n    wait = here / 'sdk-wait.json'\n    records.append({'evidence_path': here.relative_to(root).as_posix(), 'phase': here.name,\n                    'role': receipt['role'], 'thread_id': receipt['thread_id'],\n                    'model': receipt['model'], 'effort': receipt['effort'],\n                    'schema_sha256': schema_sha,\n                    'sdk_wait': read_json(wait) if wait.exists() else None,\n                    'codex_result_exists': (here / 'codex_result.json').exists()})\nprompt_match = None\nprompt_hash = None\nif (phase / 'codex_prompt.txt').is_file():\n    prompt_hash = sha((phase / 'codex_prompt.txt').read_text(encoding='utf-8').encode('utf-8'))\n    prompt_match = prompt_hash == read_json(preflight / 'understand-prompt-preview.json')['sha256']\n    assert prompt_match\nreconstruction = root / 'reconstruction-process.json'\nreconstruction_equal = None\nif reconstruction.exists():\n    child = read_json(reconstruction)\n    reconstruction_equal = child['exit_code'] == 0 and json.loads(child['stdout']) == read_json(root / 'plan.json')\ngrade = root / 'independent-grade.json'\nprint(json.dumps({\n    'read_only': True, 'matches_native_export': True, 'table_count': len(tables), 'integrity': integrity,\n    'row_counts': {key: len(rows) for key, rows in tables.items()},\n    'operations': [{'project_id': o['project_id'], 'version': o['version'],\n                    'role': o['role'], 'phase': o['phase'], 'status': o['status'],\n                    'has_response': o['response'] is not None} for o in ops],\n    'aggregate_core_charged_turns': sum(p['used_turns'] for p in projects),\n    'session_states': [{'thread_id': s['thread_id'], 'status': s['status']} for s in sessions],\n    'source_sha256': project['source_hash'],\n    'submitted_prompt_text_matches_preflight': prompt_match,\n    'submitted_prompt_text_sha256': prompt_hash,\n    'analysis_versions': sum(v['analysis'] is not None for v in versions),\n    'planned_versions': sum(v['plan'] is not None for v in versions),\n    'persisted_plans': len(tables['pello_product_plan_history']),\n    'fresh_core_reconstruction_equal': reconstruction_equal,\n    'rubric_criteria_evaluated': len(read_json(grade)['findings']) if grade.exists() else 0,\n    'sdk_receipts': records,\n}, indent=2))",
+  "exit_code": 0,
+  "wall_seconds": 0.2338429,
+  "native_files_copied_and_hash_verified": 30,
+  "stdout": {
+    "read_only": true,
+    "matches_native_export": true,
+    "table_count": 13,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "row_counts": {
+      "pello_migrations": 2,
+      "pello_projects": 0,
+      "pello_tasks": 0,
+      "pello_exchanges": 0,
+      "pello_operations": 0,
+      "pello_sessions": 1,
+      "pello_product_projects": 1,
+      "pello_product_versions": 1,
+      "pello_product_analysis_history": 0,
+      "pello_product_operations": 1,
+      "pello_product_model_decisions": 0,
+      "pello_product_plan_history": 0,
+      "pello_product_checkpoints": 0
+    },
+    "operations": [
+      {
+        "project_id": "m3-blind-03",
+        "version": 1,
+        "role": "planner",
+        "phase": "understand",
+        "status": "IN_FLIGHT",
+        "has_response": false
+      }
+    ],
+    "aggregate_core_charged_turns": 1,
+    "session_states": [
+      {
+        "thread_id": "01a1e7ed-d287-7072-a814-db224e6186ae",
+        "status": "IN_FLIGHT"
+      }
+    ],
+    "source_sha256": "f6d6cf1e11eb2c09353004bdcee953963322e9831454f7bb3518542951c95b91",
+    "submitted_prompt_text_matches_preflight": true,
+    "submitted_prompt_text_sha256": "6cc280046b66725ca105614c9428e0c8c11d0d2271c94b7648246a2948bbc34a",
+    "analysis_versions": 0,
+    "planned_versions": 0,
+    "persisted_plans": 0,
+    "fresh_core_reconstruction_equal": null,
+    "rubric_criteria_evaluated": 0,
+    "sdk_receipts": [
+      {
+        "evidence_path": "projects/m3-blind-03/evidence/version-1/understand",
+        "phase": "understand",
+        "role": "planner",
+        "thread_id": "01a1e7ed-d287-7072-a814-db224e6186ae",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "schema_sha256": "17d78de5bf26f026d0affff35aadfae1126e109ba415f55ce09424f979240d2d",
+        "sdk_wait": {
+          "started_utc": "2026-11-17T00:14:42.793443-05:00",
+          "ended_utc": "2026-11-17T00:29:43.17688-05:00",
+          "elapsed_seconds": 900.391,
+          "worker_timeout_seconds": 900
+        },
+        "codex_result_exists": false
+      }
+    ]
+  }
+}

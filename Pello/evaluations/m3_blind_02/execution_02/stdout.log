@@ -1,0 +1,2 @@
+PRESERVE_TRIAL_ROOT=C:\Users\USUARIO\AppData\Local\Temp\pello-m3-blind-02-runtime-mim22dgv
+{"outcome": "M3_TRIAL_BLOCKED", "executed": true, "root": "C:\\Users\\USUARIO\\AppData\\Local\\Temp\\pello-m3-blind-02-runtime-mim22dgv", "error_type": "CodexBlocked", "error": "SDK worker timeout; reconcile operation effects before retrying", "transport_calls": 1, "usage_latest_total_per_thread": {}, "role_threads": {}, "duration_seconds": 251.375, "at_utc": "2026-11-17T05:04:31.216320+00:00"}

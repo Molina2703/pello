@@ -1,0 +1,8 @@
+{
+  "stage": "frozen_before_experimental_implementation",
+  "sha256": {
+    "SANDBOX_CONTRACT.md": "9262ac9d96fca0fa5f1eb7f73ec88d0de3c4f636d4d9ad45b45134c4498dd51c",
+    "TEST_PLAN.md": "8e7f59d5e134a5cd9687a436dc0f8f62fddb9cda31292041c9b9ad71d881da0a",
+    "test_acceptance.py": "1bc10d674a3a53ed8308f03217b764d5a96b6941bbe4b11c6fc9d3aee5bdf31a"
+  }
+}

@@ -1,0 +1,5 @@
+# Protected acceptance and test plan
+
+Existing M2.3 acceptance definitions and tests remain authoritative and unchanged; hashes recorded in protected_hashes.json before testing. Baseline must retain the W05 R32 blocker with or without synthetic W04 completion. A source_related DOES_NOT_APPLY must be rejected; W06, W07, W08 and execution guards must retain restrictions. Production ingestion remains disabled. Exact local W05 release, dependency-to-readiness transition, and W05-specific adversarial acceptance are BLOCKED pending a defensible association that meets the existing contract. Do not relabel or remove requirements to obtain a PASS.
+
+Run controlled trusted existing M2.3 scope/security and M2.2 Parcel persistence tests with temporary SQLite. These depend on ignored runtime/phase3c/projects/phase3c3-heldout-i/evidence/version-1/understand/codex_result.json. No candidate-generated business code or external operations. Complete suite not necessary for a gate stop; a full suite was not run in this increment.

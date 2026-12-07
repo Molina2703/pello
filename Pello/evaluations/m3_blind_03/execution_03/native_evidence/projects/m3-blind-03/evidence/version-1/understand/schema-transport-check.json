@@ -1,0 +1,7 @@
+{
+  "response_contract": "strict-planning-output/1",
+  "schema_sha256": "17d78de5bf26f026d0affff35aadfae1126e109ba415f55ce09424f979240d2d",
+  "journal_artifact_backend_equal": true,
+  "core_timeout_seconds": 900,
+  "worker_timeout_seconds": 900
+}

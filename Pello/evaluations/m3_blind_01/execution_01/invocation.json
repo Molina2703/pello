@@ -1,0 +1,12 @@
+{
+  "command": ".venv/Scripts/python.exe -B -m evaluations.m3_blind_01.run_trial --runtime-go M3-BLIND-01-V1",
+  "cwd": "C:\\Users\\USUARIO\\OneDrive\\Documents\\ChatGPT\\DESARROLLO PELLO\\Pello",
+  "start_utc": "2026-11-01T15:25:13.6498064Z",
+  "end_utc": "2026-11-01T15:25:43.0513039Z",
+  "duration_seconds": 29.3881073,
+  "process_id": 31512,
+  "exit_code": 1,
+  "wall_limit_seconds": 3600,
+  "watchdog_expired": false,
+  "approved_manifest_sha256": "129271e136c57e9d31d117c6cb76e1bd43b96f754a297a0f7aa516d2fbc4abaa"
+}

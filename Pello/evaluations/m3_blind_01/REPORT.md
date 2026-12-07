@@ -1,0 +1,46 @@
+# M3 Blind Planning Trial 01 runtime report
+
+**Final technical verdict: M3_TRIAL_BLOCKED.** The exact frozen trial was invoked once following owner runtime GO. The first real SDK request was rejected with HTTP400 `invalid_json_schema`, before a structured interpretation or plan was returned. This is an observed SDK/schema compatibility blocker, not a semantic planning verdict. No fix, second attempt or continuation was performed.
+
+## Identity and execution
+
+Branch `codex/pello-phase3c`, HEAD `a5b9019780bb7900a8cd72caea1c9b422833d12a`. Pre-existing untracked work was preserved and no tracked production modification was made. Approved manifest SHA-256 `129271e136c57e9d31d117c6cb76e1bd43b96f754a297a0f7aa516d2fbc4abaa`; all42 entries and fixed external probe-interpreter identity matched before execution. The separately reviewed script identities remained unchanged.
+
+Exact command from Pello: `.venv/Scripts/python.exe -B -m evaluations.m3_blind_01.run_trial --runtime-go M3-BLIND-01-V1`, with PYTHONDONTWRITEBYTECODE=1 and PYTHONUTF8=1. An operator PowerShell process launched that command once, captured stdout/stderr and enforced the owner's stricter3600-second process-tree watchdog. Frozen turn ceiling22 was stricter than the owner's40. Frozen source/limits were not patched. Start `2026-11-01T15:25:13.6498064Z`; end `2026-11-01T15:25:43.0513039Z`; outer elapsed29.3881073 seconds; actual child exit1; watchdog did not expire. Runner-reported internal elapsed27.015 seconds is a different measurement, not substituted for outer wall time. See [invocation.json](execution_01/invocation.json), [stdout](execution_01/stdout.log) and [stderr](execution_01/stderr.log).
+
+Original disposable root: `C:\Users\USUARIO\AppData\Local\Temp\pello-m3-blind-01-7st7qezu`. A preserved copy, including raw SQLite/Git and failure artifacts, is [execution_01/native_evidence](execution_01/native_evidence). No original temp data was cleaned up.
+
+## Observed trace and safety gates
+
+1. Frozen file verification passed. The runner created the new empty disposable root; production resources were not reused.
+2. Native Windows supplied-context probe read the public canary (exit0) and denied PRIVATE_RUBRIC.md under normal and extended absolute Windows spellings (both exit1 with PermissionError). All3 prescribed checks passed. This is measured finite read denial, not arbitrary-code isolation or resistance to hostile same-owner software. See [boundary.json](execution_01/native_evidence/boundary.json).
+3. Existing non-inference account/catalog probe reported ChatGPT authenticated, `gpt-6.1-sol` supporting high and45% remaining. Usage windows were26% and55% used. Other catalog entries were observed but none substituted or invoked. See [capabilities.json](execution_01/native_evidence/capabilities.json).
+4. Existing Core created project `m3-blind-01` with max12 charged turns and a60-minute project deadline. Existing source checkpoint Git commit was `980c781567aaf4ae260815a13a4693361dccd223`; it contains planning initialization, not delivered business software.
+5. Core reserved phase `understand` as Planner, charged1 turn and persisted the actual session before submission. Submission receipt `2026-11-01T15:25:40.613286+00:00` records `gpt-6.1-sol`/high, approval deny_all, read-only, `pello_supplied_context`, no automatic instruction sources (checked by existing worker), model tools disabled and network actions disabled. Actual Planner thread: `01a197b7-61c7-7163-af5b-8a51e39485c1`. No final Reviewer project/session was created, so full role/session separation was not exercised; no independent rubric evaluation is claimed.
+6. SDK returned HTTP400: `Invalid schema for response_format 'codex_output_schema': 'schema.required' is required to include every key in properties. Missing 'behavior_lineage'.` Existing worker reported exit1 and Core retained its unresolved operation. No response was fabricated or completion row inserted.
+7. Harness closed its transport and exported native state and measurements, then exited1. No executor, generated code/test, n8n, customer-system call, production scope ingestion or external deployment occurred. No second invocation was made. STOP was not triggered; this run does not dynamically test STOP cancellation.
+
+The effective model profile is recorded in [the actual submission receipt](execution_01/native_evidence/projects/m3-blind-01/evidence/version-1/understand/model-turn-submitted.json). Native gates passed before this first submission; provider-side schema compatibility failed at that submission. Preparation asserted no prior runtime efficacy for that schema.
+
+## Specific blocker
+
+The actual [submitted output schema](execution_01/native_evidence/projects/m3-blind-01/evidence/version-1/understand/output-schema.json) exposes `behavior_lineage` under properties but omits it from required. `RequirementAnalysis` in `athis_autopilot/product_planning.py:158` declares the field with a default ofNone; its generated schema was passed through the existing SDK. The API requires every property in required for this response format. The schema also exposes a nullable branch while a local validator rejects explicit null; this source observation is relevant to a future repair but was not a second runtime error observed here. Do not assume adding required alone is sufficient. The earliest demonstrated failure is schema rejection, not context length, quota, C13 propagation or business interpretation quality. See [codex_stderr.log](execution_01/native_evidence/projects/m3-blind-01/evidence/version-1/understand/codex_stderr.log).
+
+The frozen runner's generic exception branch recorded `M3_EVIDENCE_INSUFFICIENT` in its untouched [outcome.json](execution_01/native_evidence/outcome.json). That raw program result is preserved. This final technical classification is **blocked** because the returned API error directly identifies an infrastructure/schema prerequisite preventing planning; the evaluation contract permits evidence-based classification of an early stop. No frozen code, expectations or original outcome was rewritten, and no semantic PASS/FAIL was invented. A separate read-only failure audit is recorded in [INDEPENDENT_FAILURE_REVIEW.md](execution_01/INDEPENDENT_FAILURE_REVIEW.md); it is distinct from the unexecuted live final rubric Reviewer.
+
+## Planning, review and persistence results
+
+No extracted requirements, issues, architecture, increments, contracts, dependency graph or business acceptance criteria were returned. Hemline Desk remains a frozen input, not an implemented or planned product result. The independent rubric has **0 evaluated criteria**; none of its18 critical criteria is counted as PASS or FAIL. The absence of a final review is a consequence of the first-stage blocker, not an independent acceptance.
+
+Native SQLite state: one project, source/version statusNEW, used_turns1, one `understand` operationIN_FLIGHT with no response, one Planner sessionIN_FLIGHT with no successful turn ID; analysis/analysis_review/plan/plan_review are absent and plan-history count0. These are actual native states, not normalized into a synthetic FAILED/COMPLETE status. Unknown/incomplete records were preserved; no retry/reset/reconciliation mutation was made. See [sqlite-export.json](execution_01/native_evidence/sqlite-export.json) and [jobs.sqlite3](execution_01/native_evidence/jobs.sqlite3).
+
+`reconstruct_plan` was not reached because there is no persisted plan. After preserving the failed root, a separate fresh Python process opened the copied database with SQLite URI mode=ro and compared all13 pello_* tables exactly to the native export. Comparison passed, PRAGMA integrity_check returnedok, process exit0, elapsed0.2752987 seconds. This demonstrates durable failure-state equality, not successful Core plan reconstruction. The exact diagnostic source, output and exit are preserved in [fresh_process_sqlite.json](execution_01/fresh_process_sqlite.json); it did not instantiate Core or submit inference.
+
+## Resource and context evidence
+
+* Source:6,366 UTF-8 bytes /6,366 decoded characters; frozen source SHA-256 `f6d6cf1e11eb2c09353004bdcee953963322e9831454f7bb3518542951c95b91`.
+* Actual understand prompt:10,828 characters /10,828 UTF-8 bytes, below the existing55,000-character guard; SHA-256 `1bec28860a8656e6406bffd05a9330854d7b1df7ba5656955c837c9c13f0b663`. It contains the source/Core context, not the private rubric.
+* SDK transport calls attempted:1; native charged turns:1; completed native operations:0. There is no returned model turn ID or usage report; token/reasoning consumption is **unavailable**, not claimed zero. No separately billed API was used.
+* Architecture/increment/contract/final-review prompt sizes and review-transport usage are not available because those stages were never reached. No context compression or source omission was introduced.
+
+See [context-measurements.json](execution_01/native_evidence/context-measurements.json), native request/input files and actual SDK receipt. The raw artifacts, copied evidence inventory and post-run frozen-integrity checks are retained under execution_01. No automatic progression to M4, C13 repair or M2.10 is authorized or performed.

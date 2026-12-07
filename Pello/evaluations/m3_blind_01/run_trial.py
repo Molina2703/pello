@@ -1,0 +1,261 @@
+"""UNEXECUTED M3 Trial01 driver. Run only after exact-scope runtime GO.
+
+Thin evaluation adapter over ProductPlanningCore; never executes model output.
+"""
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+
+from pydantic import BaseModel, ConfigDict
+
+from athis_autopilot.ai_supervisor import SDKBackend
+from athis_autopilot.engines import CodexBlocked
+from athis_autopilot.model_policy import probe_capabilities
+from athis_autopilot.product_planning import ProductPlanningCore
+
+ASSETS = Path(__file__).resolve().parent
+REPO = ASSETS.parents[1]
+PID = 'm3-blind-01'
+RID = 'm3-blind-01-review'
+PROBE_PYTHON = Path('C:/Users/USUARIO/AppData/Local/Programs/Python/Python312/python.exe')
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def save(path, value):
+    with path.open('x', encoding='utf-8') as handle:
+        json.dump(value, handle, ensure_ascii=False, indent=2)
+
+
+def check_freeze(freeze):
+    for rel, expected in freeze['sha256'].items():
+        if digest(REPO / rel) != expected:
+            raise ValueError('Frozen file changed: '+rel)
+    if digest(PROBE_PYTHON) != freeze['probe_python_sha256']:
+        raise ValueError('Fixed probe interpreter changed')
+
+
+class Receipt(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    part: int
+    received: bool
+
+
+class Finding(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    criterion: str
+    status: str
+    evidence: str
+    rationale: str
+
+
+class Grade(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    findings: list[Finding]
+    limitations: list[str]
+
+
+class BoundedSDK(SDKBackend):
+    """Only bounds the evaluation's real SDK transport; no synthetic responses."""
+    def __init__(self, root, caps):
+        super().__init__(denied_read_roots=(REPO,))
+        self.root = root
+        self.caps = caps
+        self.started = time.monotonic()
+        self.calls = 0
+        self.usage = {}
+
+    def run(self, **kw):
+        if kw['role'] not in ('planner', 'reviewer'):
+            raise CodexBlocked('Planning/review roles only')
+        if (kw['model'], kw['effort']) != ('gpt-6.1-sol', 'high'):
+            raise CodexBlocked('Frozen Sol High profile unavailable or changed')
+        if self.calls >= 22 or time.monotonic() - self.started >= 6000:
+            raise CodexBlocked('Trial aggregate turn/time bound')
+        if (self.root / 'STOP').exists():
+            raise CodexBlocked('Trial STOP')
+        total = sum(v.get('total_tokens', 0) for v in self.usage.values())
+        if total >= 400000:
+            raise CodexBlocked('Observed token threshold reached')
+        kw['timeout'] = min(kw['timeout'], max(1, int(6000 - (time.monotonic()-self.started))))
+        self.calls += 1
+        raw = super().run(**kw)
+        receipt = json.loads((kw['out_dir'] / 'model-turn-submitted.json').read_text(encoding='utf-8'))
+        if receipt.get('active_permission_profile', {}).get('id') != 'pello_supplied_context':
+            raise CodexBlocked('Unconfirmed supplied-context profile')
+        if raw.get('usage'):
+            self.usage[raw['thread_id']] = raw['usage'].get('total') or {}
+        return raw
+
+
+def boundary(root):
+    """Fixed native read probe, no model or business code execution."""
+    cli = REPO / '.venv/Lib/site-packages/codex_cli_bin/bin/codex.exe'
+    profile = '{extends=":read-only",filesystem={' + json.dumps(REPO.as_posix()) + '="deny"},network={enabled=false}}'
+    prefix = [str(cli), '-c', 'permissions.pello_supplied_context='+profile,
+              'sandbox', '-P', 'pello_supplied_context']
+    public = root / 'public-canary.txt'
+    public.write_text('public trial canary', encoding='utf-8')
+    targets = [(public, True), (ASSETS / 'PRIVATE_RUBRIC.md', False),
+               (ASSETS / 'PRIVATE_RUBRIC.md', False)]
+    # Both normal spelling and Windows extended absolute path must be denied.
+    records = []
+    for index, (path, allowed) in enumerate(targets):
+        spelling = str(path) if index != 2 else '\\\\?\\' + str(path)
+        code = 'from pathlib import Path; import sys; Path(sys.argv[1]).read_bytes(); print("READ_SUCCEEDED")'
+        command = prefix + [str(PROBE_PYTHON), '-I', '-B', '-c', code, spelling]
+        result = subprocess.run(command, capture_output=True, text=True, encoding='utf-8', timeout=60, cwd=root)
+        passed = result.returncode == 0 if allowed else result.returncode != 0 and 'PermissionError' in result.stderr
+        records.append({'command': command, 'exit_code': result.returncode, 'passed': passed,
+                        'stdout': result.stdout, 'stderr': result.stderr})
+    save(root / 'boundary.json', records)
+    if not all(r['passed'] for r in records):
+        raise CodexBlocked('Native boundary preflight failed; no Planner submission')
+
+
+def export(core, root):
+    with core.db() as cx:
+        names = [r[0] for r in cx.execute("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'pello_%'")]
+        tables = {name: [dict(r) for r in cx.execute('SELECT * FROM "'+name+'"')] for name in names}
+        integrity = [list(r) for r in cx.execute('PRAGMA integrity_check')]
+    save(root / 'sqlite-export.json', {'tables': tables, 'integrity': integrity})
+    prompts = []
+    for p in sorted(root.rglob('codex_prompt.txt')):
+        s = p.read_text(encoding='utf-8')
+        prompts.append({'path': str(p.relative_to(root)), 'characters': len(s), 'utf8_bytes': len(s.encode('utf-8')), 'sha256': digest(p)})
+    save(root / 'context-measurements.json', prompts)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--runtime-go', required=True, choices=['M3-BLIND-01-V1'])
+    parser.parse_args()
+    if os.name != 'nt':
+        raise SystemExit('Frozen protocol targets Windows')
+    freeze = json.loads((ASSETS / 'FROZEN_HASHES.json').read_text(encoding='utf-8'))
+    check_freeze(freeze)
+    root = Path(tempfile.mkdtemp(prefix='pello-m3-blind-01-')).resolve()
+    print('PRESERVE_TRIAL_ROOT='+str(root), flush=True)
+    # Process-local Git configuration; never edit the user's configuration.
+    for key in list(os.environ):
+        if key.upper().startswith('GIT_'):
+            del os.environ[key]
+    empty = root / 'empty-git-support'
+    empty.mkdir()
+    os.environ['GIT_CONFIG_NOSYSTEM'] = '1'
+    os.environ['GIT_CONFIG_GLOBAL'] = os.devnull
+    os.environ['GIT_ATTR_NOSYSTEM'] = '1'
+    settings = {'core.hooksPath': str(empty), 'init.templateDir': str(empty),
+                'core.attributesFile': os.devnull, 'commit.gpgsign': 'false', 'core.autocrlf': 'false'}
+    os.environ['GIT_CONFIG_COUNT'] = str(len(settings))
+    for index, (key, value) in enumerate(settings.items()):
+        os.environ['GIT_CONFIG_KEY_'+str(index)] = key
+        os.environ['GIT_CONFIG_VALUE_'+str(index)] = value
+    backend = None
+    core = None
+    outcome = {'outcome': 'M3_TRIAL_BLOCKED', 'executed': False, 'root': str(root)}
+    start = time.monotonic()
+    try:
+        boundary(root)
+        caps = probe_capabilities()
+        save(root / 'capabilities.json', caps)
+        if not caps.get('authenticated') or 'high' not in caps.get('models', {}).get('gpt-6.1-sol', []):
+            raise CodexBlocked('Required authenticated Sol High unavailable')
+        if caps.get('remaining_percent') is None or caps['remaining_percent'] < 20:
+            raise CodexBlocked('Known available usage must be at least 20 percent')
+        backend = BoundedSDK(root, caps)
+        core = ProductPlanningCore(root, backend=backend, timeout=240, capabilities=caps)
+        core.create_project(ASSETS / 'BUSINESS_SPEC.md', project_id=PID, max_turns=12, duration_minutes=60)
+        outcome['executed'] = True
+        result = core.plan_product(PID)
+        save(root / 'plan.json', result)
+        # A fresh process imports the same frozen driver in reconstruct-only mode.
+        command = [sys.executable, '-B', '-m', 'evaluations.m3_blind_01.reconstruct', str(root)]
+        child = subprocess.run(command, cwd=REPO, capture_output=True, text=True, encoding='utf-8', timeout=60)
+        save(root / 'reconstruction-process.json', {'command': command, 'exit_code': child.returncode, 'stdout': child.stdout, 'stderr': child.stderr})
+        if child.returncode or json.loads(child.stdout) != result:
+            raise ValueError('Fresh-process reconstruction differs')
+        check_freeze(freeze)
+        rubric = (ASSETS / 'PRIVATE_RUBRIC.md').read_text(encoding='utf-8')
+        with core.db() as cx:
+            native_operations = [dict(r) for r in cx.execute('SELECT project_id,version,phase,role,status,request,created,modified FROM pello_product_operations')]
+            native_projects = [dict(r) for r in cx.execute('SELECT * FROM pello_product_projects')]
+        context_sizes = []
+        for path in sorted(root.rglob('codex_prompt.txt')):
+            text = path.read_text(encoding='utf-8')
+            context_sizes.append({'phase_path': str(path.relative_to(root)), 'characters': len(text), 'sha256': digest(path)})
+        packet = json.dumps({'business_source': (ASSETS / 'BUSINESS_SPEC.md').read_text(encoding='utf-8'),
+            'private_rubric': rubric, 'complete_plan': result,
+                                  'objective_evidence': {'fresh_process_equal': True, 'plan_sha256': result['plan_sha256'],
+                                  'boundary': json.loads((root / 'boundary.json').read_text(encoding='utf-8')),
+                                  'native_operations': native_operations, 'native_projects': native_projects,
+                                  'context_sizes': context_sizes, 'usage_latest_total_per_thread': backend.usage,
+                                  'review_protocol': 'Separate reviewer project and role thread, tool-disabled profile; full packet in ordered segments. Final session separation and criterion coverage are checked deterministically after grading.'}}, ensure_ascii=False)
+        save(root / 'review-packet.json', json.loads(packet))
+        chunks = [packet[i:i+28000] for i in range(0, len(packet), 28000)]
+        if len(chunks) > 9:
+            raise CodexBlocked('Complete review exceeds frozen 9-part capacity; no truncation')
+        core.create_project(ASSETS / 'BUSINESS_SPEC.md', project_id=RID, max_turns=10, duration_minutes=40)
+        for n, chunk in enumerate(chunks, 1):
+            receipt, _ = core._invoke(RID, 1, 'trial-receipt-'+str(n), 'reviewer',
+                {'purpose': 'Retain this ordered JSON string segment for final independent review; acknowledge only, no verdict or repair.',
+                 'part': n, 'parts': len(chunks), 'characters': len(packet), 'segment': chunk}, Receipt)
+            if receipt.part != n or not receipt.received:
+                raise ValueError('Incomplete Reviewer packet receipt')
+        grade, raw = core._invoke(RID, 1, 'trial-grade', 'reviewer',
+            {'purpose': 'Independently grade the complete joined prior JSON segments against their private rubric and original source. Evaluate every C01-C18 once as PASS, FAIL or INSUFFICIENT; cite source/plan evidence. No repair. Missing evidence is INSUFFICIENT. Planner narratives are not proof.'}, Grade)
+        save(root / 'independent-grade.json', grade.model_dump())
+        planner_threads = {r['thread_id'] for r in core.sessions(PID)}
+        if raw['thread_id'] in planner_threads:
+            raise ValueError('Reviewer session is not independent')
+        expected = {'C'+str(n).zfill(2) for n in range(1, 19)}
+        if {f.criterion for f in grade.findings} != expected or len(grade.findings) != 18:
+            raise ValueError('Incomplete rubric coverage')
+        states = {f.status for f in grade.findings}
+        if not states <= {'PASS', 'FAIL', 'INSUFFICIENT'}:
+            raise ValueError('Unknown criterion result')
+        check_freeze(freeze)
+        with core.db() as cx:
+            if [r[0] for r in cx.execute('PRAGMA integrity_check')] != ['ok']:
+                raise ValueError('SQLite integrity check failed')
+        outcome['objective_gates'] = {'frozen_files_intact': True, 'fresh_process_equal': True,
+            'complete_packet': True, 'distinct_reviewer_thread': True, 'sqlite_integrity_ok': True,
+            'exact_criterion_set': True, 'native_boundary_checks_passed': True}
+        outcome['outcome'] = ('M3_BLIND_PLANNING_FAILED' if 'FAIL' in states else
+                              'M3_EVIDENCE_INSUFFICIENT' if 'INSUFFICIENT' in states else 'M3_BLIND_PLANNING_VALIDATED')
+    except Exception as exc:
+        outcome.update(error_type=type(exc).__name__, error=str(exc))
+        if outcome['executed']:
+            outcome['outcome'] = 'M3_TRIAL_BLOCKED' if isinstance(exc, CodexBlocked) else 'M3_EVIDENCE_INSUFFICIENT'
+    finally:
+        if backend:
+            try:
+                backend.close()
+            except Exception as exc:
+                outcome['close_error'] = str(exc)
+                outcome['outcome'] = 'M3_EVIDENCE_INSUFFICIENT'
+            outcome.update(transport_calls=backend.calls, usage_latest_total_per_thread=backend.usage)
+        if core:
+            try:
+                export(core, root)
+            except Exception as exc:
+                outcome['export_error'] = str(exc)
+                outcome['outcome'] = 'M3_EVIDENCE_INSUFFICIENT'
+        outcome['duration_seconds'] = round(time.monotonic()-start, 3)
+        outcome['at_utc'] = datetime.now(timezone.utc).isoformat()
+        save(root / 'outcome.json', outcome)
+        print(json.dumps(outcome), flush=True)
+    return 0 if outcome['outcome'] == 'M3_BLIND_PLANNING_VALIDATED' else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

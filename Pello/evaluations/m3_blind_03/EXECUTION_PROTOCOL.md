@@ -1,0 +1,20 @@
+# M3 Run 03 execution protocol
+
+Run 03 reuses the original Hemline Desk specification, private rubric and 18 critical criteria through the existing Run 02 harness. New project, thread, workspace and evidence identities distinguish this single live attempt. The owner's Run 03 instruction authorizes runtime after independent static review and successful preflight.
+
+From Pello, use the recorded SHA-256 of this run's frozen manifest. The launcher validates every frozen file, checks the preflight receipt during runtime invocation and reserves an exclusive evidence directory for each mode.
+
+```powershell
+& .\evaluations\m3_blind_03\launch.ps1 -Mode Preflight -ManifestSha256 <manifest-sha256>
+& .\evaluations\m3_blind_03\launch.ps1 -Mode Runtime -ManifestSha256 <manifest-sha256>
+```
+
+Run 02 used `ProductPlanningCore(timeout=240)`. Run 03 supplies 900 to the same constructor. `_sdk_timeout` bounds the value by the native project deadline. The trial backend further bounds it by the remaining overall time and passes it to the existing `SDKBackend.run`, `run_codex` and `CodexWorkerProcess.execute`. The local worker waits via `responses.get(timeout=timeout)`. A local expiry stops that process tree and raises `CodexBlocked`. Provider completion and cancellation are independently unknown after a timeout. Preflight checks the unchanged native Core helper with ample and short deadline examples. Each live attempt records the Core timeout, effective worker timeout and elapsed wait in native evidence. The launcher watchdog independently initiates termination at 5,400 seconds, with shutdown and evidence recording afterward. The planning project deadline is 90 minutes from project creation, inside the trial's overall watchdog. The final review retains its 40-minute project cap within the same overall watchdog.
+
+The caps are 22 SDK calls and 12 aggregate charged Core operations, including independent review reservations. The reviewer receives at most 10 charges and only from the remaining aggregate budget. Complete review packet fit is checked before grading. The inherited threshold of 400,000 observed cumulative tokens stops new submissions when measured usage reaches it. `STOP` in the disposable root stops new submissions, and Core preserves pending operations. An in-flight call is never resubmitted by this runner. Core's existing architecture correction phase can consume its own reservation after a returned architecture is rejected. It does not retry a timed-out or failed SDK request.
+
+Preflight uses the existing Windows public canary and denied-read probes for the normal and extended rubric path spellings. The installed catalog and ChatGPT usage probe must confirm `gpt-6.1-sol` with high effort and at least 20% known remaining quota. Prepare-only SDK checks confirm two diagnostic role profiles using empty prompts. Runtime repeats filesystem and capability checks and creates fresh role sessions. The model receives only the frozen business specification and native planning context. Original rubric contents enter the final independent Reviewer path after reconstruction. The original evaluation contract supplies the same criteria and grading rules.
+
+The launcher stores command, exit, timing and logs under `preflight_01/` or `execution_03/`. The printed runtime TEMP root contains the disposable Git and SQLite state, submission receipts and native prompts, schemas, responses and results. Raw model evidence is kept separate from derived reporting. A fresh child reconstructs the complete plan using the existing Core and compares it to the persisted plan. The final Reviewer grades all 18 original criteria in a distinct session if reached.
+
+For an incomplete or uncertain operation, preserve the recorded native state and every returned artifact. Any later run requires its own trial identity and authority. The reviewed scope is the two launcher modes and their fixed existing children. Production Core, global configuration and earlier run evidence are read-only inputs.

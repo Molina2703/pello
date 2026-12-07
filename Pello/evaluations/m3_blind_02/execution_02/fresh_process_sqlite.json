@@ -1,0 +1,31 @@
+{
+  "command": ".venv/Scripts/python.exe -B -c <recorded read-only SQLite diagnostic> <native copy> <preflight copy>",
+  "source": "import hashlib\nimport json\nimport sqlite3\nimport sys\nfrom pathlib import Path\n\nroot = Path(sys.argv[1])\nphase = root / 'projects/m3-blind-02/evidence/version-1/understand'\nexport = json.loads((root / 'sqlite-export.json').read_text(encoding='utf-8'))\ncx = sqlite3.connect((root / 'jobs.sqlite3').as_uri() + '?mode=ro&immutable=1', uri=True)\ncx.row_factory = sqlite3.Row\ntables = {name: [dict(row) for row in cx.execute('SELECT * FROM \"' + name + '\"')]\n          for name in export['tables']}\nintegrity = [list(row) for row in cx.execute('PRAGMA integrity_check')]\ncx.close()\nassert tables == export['tables'] and integrity == export['integrity'] == [['ok']]\nops = tables['pello_product_operations']\nproject = tables['pello_product_projects'][0]\nsession = tables['pello_sessions'][0]\nversion = tables['pello_product_versions'][0]\nassert len(ops) == len(tables['pello_product_projects']) == len(tables['pello_sessions']) == 1\noperation = ops[0]\nrequest = json.loads(operation['request'])\nreceipt = json.loads((phase / 'model-turn-submitted.json').read_text(encoding='utf-8'))\ntransport = json.loads((phase / 'schema-transport-check.json').read_text(encoding='utf-8'))\nschema = json.loads((phase / 'output-schema.json').read_text(encoding='utf-8'))\nschema_hash = hashlib.sha256(json.dumps(schema, ensure_ascii=False, sort_keys=True).encode()).hexdigest()\nassert request['response_contract'] == transport['response_contract'] == 'strict-planning-output/1'\nassert schema_hash == request['schema_sha256'] == transport['schema_sha256']\nassert session['thread_id'] == receipt['thread_id']\nassert not tables['pello_product_plan_history']\nassert operation['status'] == 'IN_FLIGHT' and operation['response'] is None\nassert not (phase / 'codex_result.json').exists()\nassert version['analysis'] is None and version['plan'] is None\nassert not (root / 'independent-grade.json').exists()\nassert not (root / 'reconstruction-process.json').exists()\nprompt = (phase / 'codex_prompt.txt').read_text(encoding='utf-8')\nsource = (root / 'projects/m3-blind-02/SPEC.md').read_bytes()\nassert hashlib.sha256(source).hexdigest() == project['source_hash']\npreflight = json.loads((Path(sys.argv[2]) / 'understand-prompt-preview.json').read_text(encoding='utf-8'))\nprompt_text_hash = hashlib.sha256(prompt.encode('utf-8')).hexdigest()\nassert prompt_text_hash == preflight['sha256']\nprint(json.dumps({\n    'read_only': True, 'matches_native_export': True, 'table_count': len(tables),\n    'integrity': integrity, 'operation_status': operation['status'], 'has_response': False,\n    'completed_operations': 0, 'used_core_turns': project['used_turns'],\n    'session_status': session['status'], 'planner_thread_id': session['thread_id'],\n    'response_contract': request['response_contract'], 'schema_sha256': schema_hash,\n    'schema_transport_equal': transport['journal_artifact_backend_equal'],\n    'source_sha256': project['source_hash'], 'submitted_prompt_text_matches_preflight': True,\n    'submitted_prompt_text_sha256': prompt_text_hash,\n    'rubric_criteria_evaluated': 0, 'persisted_plans': len(tables['pello_product_plan_history'])\n}, indent=2))",
+  "exit_code": 0,
+  "wall_seconds": 0.2336801,
+  "native_files_copied_and_hash_verified": 29,
+  "stdout": {
+    "read_only": true,
+    "matches_native_export": true,
+    "table_count": 13,
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "operation_status": "IN_FLIGHT",
+    "has_response": false,
+    "completed_operations": 0,
+    "used_core_turns": 1,
+    "session_status": "IN_FLIGHT",
+    "planner_thread_id": "01a1e7e0-d2c0-7523-99f1-d530b98c3359",
+    "response_contract": "strict-planning-output/1",
+    "schema_sha256": "17d78de5bf26f026d0affff35aadfae1126e109ba415f55ce09424f979240d2d",
+    "schema_transport_equal": true,
+    "source_sha256": "f6d6cf1e11eb2c09353004bdcee953963322e9831454f7bb3518542951c95b91",
+    "submitted_prompt_text_matches_preflight": true,
+    "submitted_prompt_text_sha256": "5b04944fc168679b0684edbc16896009b830a7f8fd6b6f77db0e5429a230eb51",
+    "rubric_criteria_evaluated": 0,
+    "persisted_plans": 0
+  }
+}

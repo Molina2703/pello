@@ -1,0 +1,5 @@
+# Local scope contract
+
+No M2.6 scope decision was created. Existing issue_scope/1 requires exact project, version, analysis revision/digest, node digest, issue, parent, behavior, source evidence and witnessed review binding. Its only release is for a local_logic node with an inherited blocking issue and a decomposition relationship. source_related is explicitly rejected. Architecture subtraction applies per (node, requirement, issue) hit: an independent remaining parent hit still blocks. Validators, diagnostic, assembly and manifest consume the same validated graph; ordinary persistence does not ingest the offline decision, and execution creation/resume reject marked offline manifests. Historical M2.3 tests document these paths; this increment did not modify them.
+
+A source-backed statement, a separate reviewer, a synthetic witness and authenticated production review are distinct. Here only a coordinator source analysis exists; historical independent review and synthetic M2.3 witnesses are not a new authenticated production review. execution_authorized remains false.

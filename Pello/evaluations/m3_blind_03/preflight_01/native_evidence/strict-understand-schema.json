@@ -1,0 +1,488 @@
+{
+  "$defs": {
+    "AssumptionDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "assumption_id": {
+          "pattern": "^A[0-9]{1,4}$",
+          "title": "Assumption Id",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "related_draft_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Related Draft Ids",
+          "type": "array"
+        },
+        "statement": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "impact_if_wrong": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Impact If Wrong",
+          "type": "string"
+        },
+        "approval_status": {
+          "const": "not_customer_approved",
+          "title": "Approval Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "assumption_id",
+        "source_ids",
+        "related_draft_ids",
+        "statement",
+        "rationale",
+        "impact_if_wrong",
+        "approval_status"
+      ],
+      "title": "AssumptionDraft",
+      "type": "object"
+    },
+    "BehaviorDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "behavior_draft_id": {
+          "pattern": "^R[0-9]{1,4}$",
+          "title": "Behavior Draft Id",
+          "type": "string"
+        },
+        "relationship": {
+          "enum": [
+            "decomposition",
+            "source_related"
+          ],
+          "title": "Relationship",
+          "type": "string"
+        },
+        "provenance_draft_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Provenance Draft Ids",
+          "type": "array"
+        },
+        "obligations": {
+          "items": {
+            "$ref": "#/$defs/BehaviorObligation"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Obligations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "behavior_draft_id",
+        "relationship",
+        "provenance_draft_ids",
+        "obligations"
+      ],
+      "title": "BehaviorDraft",
+      "type": "object"
+    },
+    "BehaviorLineageDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "behaviors": {
+          "items": {
+            "$ref": "#/$defs/BehaviorDraft"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Behaviors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "behaviors"
+      ],
+      "title": "BehaviorLineageDraft",
+      "type": "object"
+    },
+    "BehaviorObligation": {
+      "additionalProperties": false,
+      "description": "A source anchor and exact text supporting a declared obligation, not a semantic verdict.",
+      "properties": {
+        "source_id": {
+          "pattern": "^SRC-[0-9a-f]{12}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 3000,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "quote"
+      ],
+      "title": "BehaviorObligation",
+      "type": "object"
+    },
+    "IssueDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "issue_id": {
+          "pattern": "^I[0-9]{1,4}$",
+          "title": "Issue Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "missing_information",
+            "contradiction",
+            "ambiguity",
+            "integration_gap",
+            "authorization_question",
+            "security_question"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "blocking",
+            "non_blocking"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "affected_draft_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Affected Draft Ids",
+          "type": "array"
+        },
+        "description": {
+          "maxLength": 3000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "question": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issue_id",
+        "kind",
+        "severity",
+        "source_ids",
+        "affected_draft_ids",
+        "description",
+        "question",
+        "rationale"
+      ],
+      "title": "IssueDraft",
+      "type": "object"
+    },
+    "Priority": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "critical",
+            "high",
+            "normal",
+            "low"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "explicit_in_source",
+            "planning_proposal"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level",
+        "basis",
+        "rationale"
+      ],
+      "title": "Priority",
+      "type": "object"
+    },
+    "RequirementDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "draft_id": {
+          "pattern": "^R[0-9]{1,4}$",
+          "title": "Draft Id",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "normalized": {
+          "maxLength": 3000,
+          "minLength": 1,
+          "title": "Normalized",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "functional",
+            "non_functional",
+            "business_rule",
+            "integration",
+            "constraint",
+            "exclusion",
+            "outcome",
+            "authorization",
+            "implementation_decision",
+            "untrusted_instruction"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "customer_requirement",
+            "implementation_decision",
+            "planning_proposal",
+            "untrusted_instruction"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "approved_by_customer": {
+          "title": "Approved By Customer",
+          "type": "boolean"
+        },
+        "priority": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Priority"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "depends_on": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Depends On",
+          "type": "array"
+        },
+        "acceptance_implications": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Acceptance Implications",
+          "type": "array"
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "uncertainty": {
+          "enum": [
+            "clear",
+            "ambiguous",
+            "inferred"
+          ],
+          "title": "Uncertainty",
+          "type": "string"
+        },
+        "external_dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "External Dependencies",
+          "type": "array"
+        },
+        "external_effects": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "External Effects",
+          "type": "array"
+        },
+        "authorization_required": {
+          "description": "For category='authorization' this must be true, including local role enforcement rules. It records an authorization requirement and never grants permission, approves an external effect, or authorizes implementation. Other categories use the source-based value.",
+          "title": "Authorization Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "draft_id",
+        "source_ids",
+        "normalized",
+        "category",
+        "origin",
+        "approved_by_customer",
+        "priority",
+        "depends_on",
+        "acceptance_implications",
+        "confidence",
+        "uncertainty",
+        "external_dependencies",
+        "external_effects",
+        "authorization_required"
+      ],
+      "title": "RequirementDraft",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "product_name": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Product Name",
+      "type": "string"
+    },
+    "objective": {
+      "maxLength": 5000,
+      "minLength": 1,
+      "title": "Objective",
+      "type": "string"
+    },
+    "objective_source_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Objective Source Ids",
+      "type": "array"
+    },
+    "requirements": {
+      "items": {
+        "$ref": "#/$defs/RequirementDraft"
+      },
+      "maxItems": 300,
+      "minItems": 1,
+      "title": "Requirements",
+      "type": "array"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/IssueDraft"
+      },
+      "maxItems": 200,
+      "title": "Issues",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "$ref": "#/$defs/AssumptionDraft"
+      },
+      "maxItems": 100,
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "out_of_scope_instructions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Out Of Scope Instructions",
+      "type": "array"
+    },
+    "behavior_lineage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BehaviorLineageDraft"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Return null only when no behavioral lineage is declared. Otherwise provide source-grounded lineage. Null supplies no provenance or scope release."
+    }
+  },
+  "required": [
+    "product_name",
+    "objective",
+    "objective_source_ids",
+    "requirements",
+    "issues",
+    "assumptions",
+    "out_of_scope_instructions",
+    "behavior_lineage"
+  ],
+  "title": "RequirementAnalysis",
+  "type": "object"
+}
